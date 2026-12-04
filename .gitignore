@@ -1,5 +1,2 @@
 node_modules/
-package.json
 side_info.md
-package-lock.json
-db.json

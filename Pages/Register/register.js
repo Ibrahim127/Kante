@@ -1,14 +1,10 @@
 
+import { hashPassword } from "../../js/hashpassword.js";
 
 const form = document.getElementById("RegisterForm");
 let payload = {};
 
 
-async function hashPassword(plainPassword) {
-  const data = new TextEncoder().encode(plainPassword);
-  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
-}
 
 
 
@@ -31,12 +27,14 @@ form.addEventListener("submit", async (e) => {
 
 
     payload = {
-      name: document.getElementById("RegisterFullName").value.trim(),
-      email: email,
-      password: passwordvalue,
-      gender: document.getElementById("GenderRegister").value.trim(),
-      dateOfBirth: document.getElementById("DateRegister").value
-    };
+  name: document.getElementById("RegisterFullName").value.trim(),
+  email: email,
+  password: passwordvalue,
+  gender: document.getElementById("GenderRegister").value.trim(),
+  dateOfBirth: document.getElementById("DateRegister").value,
+  role: "user",
+  isActive: true
+};
 
     console.log("sending payload");
 

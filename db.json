@@ -1,20 +1,22 @@
 {
   "users": [
     {
-      "name": "dfsdf",
-      "email": "ibrahimkhaled1da823110@gmail.com",
-      "password": "61df3d510072f8cf708b72a5b2359e61165cdd5eb5ee15c8c88f89bf1e9dec9e",
-      "gender": "Male",
-      "dateOfBirth": "2300-10-13",
-      "id": "kV7TVAg8FrI"
-    },
-    {
       "name": "Ibrahim Khaled",
       "email": "ibrahimkhaled1810@gmail.com",
-      "password": "3443dde30a3acb23325e92e91a16c7b120706be6f208c8fe7edf6d381518fb63",
+      "password": "532a310aa307c987242693505b78bbc8184c47f2e5d9acffafc493dcb75b99d9",
       "gender": "Male",
       "dateOfBirth": "2004-10-13",
-      "id": "8m94M90gWF0"
+      "id": "orzUJfNjjYg"
+    },
+    {
+      "name": "mahmoud",
+      "email": "ibrahimkhaled18231310@gmail.com",
+      "password": "532a310aa307c987242693505b78bbc8184c47f2e5d9acffafc493dcb75b99d9",
+      "gender": "Male",
+      "dateOfBirth": "2004-10-13",
+      "role": "user",
+      "isActive": true,
+      "id": "8K162HPriY0"
     }
   ],
   "categories": [
