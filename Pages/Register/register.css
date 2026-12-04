@@ -15,6 +15,8 @@ main {
     display: grid;
     grid-template-columns: 1fr 1fr;
 }
+
+/* ---------- left side ---------- */
 #leftSection {
     position: relative;
     display: flex;
@@ -22,6 +24,7 @@ main {
     align-items: center;
     background-color: #FDE68A;
 }
+
 #logo {
     position: absolute;
     top: 40px;
@@ -39,6 +42,7 @@ main {
     filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.12));
 }
 
+/* ---------- right side ---------- */
 #rightSection {
     position: relative;
     display: flex;
@@ -48,7 +52,6 @@ main {
     background-color: #FFFFFF;
     padding: 40px 20px;
 }
-
 
 #backLink {
     position: absolute;
@@ -60,8 +63,6 @@ main {
     text-decoration: none;
 }
 
-
-
 #backLink:hover {
     color: #000;
 }
@@ -72,7 +73,6 @@ main {
     width: 100%;
     max-width: 360px;
 }
-
 
 h2 {
     font-size: 24px;
@@ -92,7 +92,6 @@ h2 {
     flex-direction: column;
 }
 
-
 label {
     font-size: 12px;
     color: #334155;
@@ -111,16 +110,22 @@ label {
     outline: none;
 }
 
+.inputs:has(+ .hint) {
+    margin-bottom: 6px;
+}
 
-
+.hint {
+    display: block;
+    margin-bottom: 20px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #94a3b8;
+}
 
 .inputs:focus {
     border-color: #000;
     box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.8);
 }
-
-
-
 
 button {
     width: 100%;
@@ -139,9 +144,6 @@ button:hover {
     background-color: #fbd95a;
 }
 
-
-
-
 button:focus-visible {
     outline: 3px solid #000;
     outline-offset: 2px;
@@ -159,7 +161,6 @@ button:focus-visible {
     font-weight: 600;
     text-decoration: underline;
 }
-
 
 @media (max-width: 800px) {
     main {

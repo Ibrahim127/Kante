@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
     <link rel="stylesheet" href="register.css">
-
 </head>
 <body>
+
     <main>
         <section id="leftSection">
             <img src="../../Assets/logo.png" id="logo" alt="Logo">
@@ -15,7 +15,7 @@
         </section>
 
         <section id="rightSection">
-            <a href="../login/login.html" id="backLink">< Back</a>
+            <a href="../login/login.html" id="backLink">&lt; Back</a>
 
             <div id="rightSectionContent">
                 <h2>Account Signup</h2>
@@ -23,24 +23,30 @@
 
                 <form id="RegisterForm">
                     <label for="RegisterFullName">Full Name</label>
-                    <input type="text" id="RegisterFullName" class="inputs" required>
+                    <input type="text" id="RegisterFullName" class="inputs"
+                           required maxlength="20" aria-describedby="nameHint">
+                    <small class="hint" id="nameHint">Maximum 20 characters.</small>
 
                     <label for="email_register">Email address</label>
-                    <input type="Ema" id="email_register" class="inputs" autocomplete="email" required>
+                    <input type="email" id="email_register" class="inputs"
+                           autocomplete="email" required>
 
-                    <label for="password_regsiter">Password</label>
-                    <input type="password" id="password_regsiter" class="inputs" required >
+                    <label for="password_register">Password</label>
+                    <input type="password" id="password_register" class="inputs"
+                           required minlength="8"
+                           pattern="(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}"
+                           title="At least 8 characters, with letters, numbers and special characters."
+                           autocomplete="new-password" aria-describedby="passwordHint">
+                    <small class="hint" id="passwordHint">At least 8 characters, including letters, numbers and special characters (e.g. ! @ # $).</small>
 
-                     <label for="GenderRegister">Gender</label>
+                    <label for="GenderRegister">Gender</label>
                     <input type="text" id="GenderRegister" class="inputs" required>
 
-                    
-                     <label for="DateRegister">Date Of Birth</label>
+                    <label for="DateRegister">Date Of Birth</label>
                     <input type="date" id="DateRegister" class="inputs" required>
 
                     <button type="submit">Continue</button>
                 </form>
-
             </div>
         </section>
     </main>

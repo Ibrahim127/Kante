@@ -1,5 +1,16 @@
+
+
 const form = document.getElementById("RegisterForm");
 let payload = {};
+
+
+async function hashPassword(plainPassword) {
+  const data = new TextEncoder().encode(plainPassword);
+  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+
 
 form.addEventListener("submit", async (e) => {
   try {
@@ -12,11 +23,17 @@ form.addEventListener("submit", async (e) => {
       alert("this email is already registered");
       return;
     }
+    
+  const password = document.getElementById("password_register").value
+  
+
+  let passwordvalue = await hashPassword(password)
+
 
     payload = {
       name: document.getElementById("RegisterFullName").value.trim(),
       email: email,
-      password: document.getElementById("password_regsiter").value,
+      password: passwordvalue,
       gender: document.getElementById("GenderRegister").value.trim(),
       dateOfBirth: document.getElementById("DateRegister").value
     };
