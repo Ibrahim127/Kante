@@ -1,21 +1,95 @@
 {
-  "users": [],
+  "users": [
+    {
+      "name": "Ibrahim Khaled",
+      "email": "ibrahimkhaled1regf810@gmail.com",
+      "password": "AcTiveday7",
+      "gender": "Male",
+      "dateOfBirth": "2004-10-13",
+      "id": "WvlnKpFPEcQ"
+    },
+    {
+      "name": "Ibrahim Khaled",
+      "email": "ibrahimkhaled1gf823110@gmail.com",
+      "password": "AcTiveday7",
+      "gender": "Male",
+      "dateOfBirth": "2004-10-13",
+      "id": "Ywfe0ryM3E4"
+    },
+    {
+      "name": "Ibrahim Khaled",
+      "email": "ibrahimkhaled1regf8fa10@gmail.com",
+      "password": "AcTiveday78",
+      "gender": "Male",
+      "dateOfBirth": "2004-10-13",
+      "id": "5lTf4_GZC1s"
+    },
+    {
+      "name": "Ibrahim Khaled",
+      "email": "ibrahimkhaled18123f10@gmail.com",
+      "password": "ASxasdcqwsdcv",
+      "gender": "Male",
+      "dateOfBirth": "2004-10-13",
+      "id": "CVGl29iFCOM"
+    },
+    {
+      "name": "Ibrahim Khaled",
+      "email": "facac@sdgvasv.com",
+      "password": "ascwc",
+      "gender": "Male",
+      "dateOfBirth": "2004-10-13",
+      "id": "T_74tswM_P8"
+    },
+    {
+      "name": "Ibrahim Khaled",
+      "email": "ibrahimkhaled1da8g23110@gmail.com",
+      "password": "sdfcvkjhbna",
+      "gender": "Male",
+      "dateOfBirth": "2004-10-13",
+      "id": "55QFxc1TnhQ"
+    },
+    {
+      "name": "Ibrahim Khaled",
+      "email": "ibrahimkhaled1823110@gmail.com",
+      "password": "nsdflkjvn",
+      "gender": "edsfvnj",
+      "dateOfBirth": "2002-10-13",
+      "id": "2JIWrLhDqxI"
+    },
+    {
+      "name": "Ibrahim Khaled",
+      "email": "ibrahimkhaled182rg3110@gmail.com",
+      "password": "AcTivcedewaydu7",
+      "gender": "Male",
+      "dateOfBirth": "1111-11-11",
+      "id": "w6xUcWl-1Ag"
+    }
+  ],
   "categories": [
-    { "id": 1, "name": "Ceramics", "slug": "ceramics" },
-    { "id": 2, "name": "Leather Goods", "slug": "leather-goods" }
+    {
+      "id": "1",
+      "name": "Ceramics",
+      "slug": "ceramics"
+    },
+    {
+      "id": "2",
+      "name": "Leather Goods",
+      "slug": "leather-goods"
+    }
   ],
   "products": [
     {
-      "id": 101,
+      "id": "101",
       "sellerId": 1,
       "categoryId": 1,
       "title": "Hand-Thrown Stoneware Mug",
-      "price": 28.00,
+      "price": 28,
       "stock": 12,
       "isActive": true,
       "image": "./assets/mug.jpg"
     }
   ],
   "carts": [],
-  "orders": []
+  "orders": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }

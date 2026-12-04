@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="register.css">
+
+</head>
+<body>
+    <main>
+        <section id="leftSection">
+            <img src="../../Assets/logo.png" id="logo" alt="Logo">
+            <img src="../../Assets/registerlogo.gif" id="register_gif" alt="">
+        </section>
+
+        <section id="rightSection">
+            <a href="../login/login.html" id="backLink">< Back</a>
+
+            <div id="rightSectionContent">
+                <h2>Account Signup</h2>
+                <p class="subtitle">Become a member and enjoy exclusive promotions.</p>
+
+                <form id="RegisterForm">
+                    <label for="RegisterFullName">Full Name</label>
+                    <input type="text" id="RegisterFullName" class="inputs" required>
+
+                    <label for="email_register">Email address</label>
+                    <input type="Ema" id="email_register" class="inputs" autocomplete="email" required>
+
+                    <label for="password_regsiter">Password</label>
+                    <input type="password" id="password_regsiter" class="inputs" required >
+
+                     <label for="GenderRegister">Gender</label>
+                    <input type="text" id="GenderRegister" class="inputs" required>
+
+                    
+                     <label for="DateRegister">Date Of Birth</label>
+                    <input type="date" id="DateRegister" class="inputs" required>
+
+                    <button type="submit">Continue</button>
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="register.js" async defer></script>
+</body>
+</html>
