@@ -1,42 +1,41 @@
 <!DOCTYPE html>
-
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>Login or Signup</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="Pages\login\login.css">
-    </head>
-    <body>
-
-       <main>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Login or Signup</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <main>
         <section id="leftSection">
-            <img src="../../Assets\logo.png">
-            <img src="../../Assets\gamingcat.gif">
+            <img src="../../Assets/logo.png" id="logo" alt="Logo">
+            <img src="../../Assets/gamingcat.gif" id="login_gif" alt="">
         </section>
+
         <section id="rightSection">
+            <a href="#" id="backLink">&#8249; Back</a>
+
+            <div id="rightSectionContent">
                 <h2>Account Login</h2>
-                 <p>If you are already a member you can login with your email address and password.</p>  
-                
-                 <label for="login_email">Email address</label>
-                <input type="email"  id="login_email">        
-                  <label for="login_password">Password</label>
-                <input type="password"  id="login_password">  
-                <button>Login</button>
-                <p>Dont have an account?</p>
-                <a>Sign up here</a>
+                <p class="subtitle">If you are already a member you can login with your email address and password.</p>
 
+                <form id="loginForm">
+                    <label for="login_email">Email address</label>
+                    <input type="email" id="login_email" class="inputs" autocomplete="email">
+
+                    <label for="login_password">Password</label>
+                    <input type="password" id="login_password" class="inputs" autocomplete="current-password">
+
+                    <button type="submit">Login</button>
+                </form>
+
+                <p class="signup">Dont have an account? <a href="#">Sign up here</a></p>
+            </div>
         </section>
+    </main>
 
-       </main>
-
-
-
-
-
-
-        
-        <script src="Pages\login\login.js" async defer></script>
-    </body>
+    <script src="login.js" async defer></script>
+</body>
 </html>
