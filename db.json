@@ -1,0 +1,21 @@
+{
+  "users": [],
+  "categories": [
+    { "id": 1, "name": "Ceramics", "slug": "ceramics" },
+    { "id": 2, "name": "Leather Goods", "slug": "leather-goods" }
+  ],
+  "products": [
+    {
+      "id": 101,
+      "sellerId": 1,
+      "categoryId": 1,
+      "title": "Hand-Thrown Stoneware Mug",
+      "price": 28.00,
+      "stock": 12,
+      "isActive": true,
+      "image": "./assets/mug.jpg"
+    }
+  ],
+  "carts": [],
+  "orders": []
+}
