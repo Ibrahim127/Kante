@@ -11,7 +11,7 @@
     <main>
         <section id="leftSection">
             <img src="../../Assets/logo.png" id="logo" alt="Logo">
-            <img src="../../Assets/registerlogo.gif" id="register_gif" alt="">
+            <img src="../../Assets/Hero.svg" id="register_gif" alt="">
         </section>
 
         <section id="rightSection">
@@ -45,12 +45,24 @@
                     <label for="DateRegister">Date Of Birth</label>
                     <input type="date" id="DateRegister" class="inputs" required>
 
+                    <fieldset class="account-type">
+                        <legend>Account Type</legend>
+                        <label class="radio-option" for="typeUser">
+                            <input type="radio" id="typeUser" name="accountType" value="user" required>
+                            <span>User</span>
+                        </label>
+                        <label class="radio-option" for="typeSeller">
+                            <input type="radio" id="typeSeller" name="accountType" value="seller">
+                            <span>Seller</span>
+                        </label>
+                    </fieldset>
+
                     <button type="submit">Continue</button>
                 </form>
             </div>
         </section>
     </main>
 
-    <script src="register.js" type = "module" async defer></script>
+    <script src="register.js" type="module" async defer></script>
 </body>
 </html>

@@ -1,6 +1,3 @@
-
-import { hashPassword } from "../../js/hashpassword.js";
-
 const form = document.getElementById("loginForm");
 
 form.addEventListener("submit", async (e) => {
@@ -8,32 +5,31 @@ form.addEventListener("submit", async (e) => {
 
   const email = document.getElementById("login_email").value.trim().toLowerCase();
   const password = document.getElementById("login_password").value;
-  const hashedPassword = await hashPassword(password);
 
-  const response = await fetch(
-    `http://localhost:3000/users?email=${encodeURIComponent(email)}`
-  );
-  const users = await response.json();
+  try {
+    const response = await fetch("http://localhost:3000/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email, password }),
+    });
 
-  const user = users.find(
-    (u) => u.email.toLowerCase() === email && u.password === hashedPassword
-  );
+    if (!response.ok) {
+      alert("Invalid email or password");
+      location.reload();
+      return;
+    }
 
-  if (!user) {
-    alert("Invalid email or password");
-    location.reload()
-    return;
+    const { user } = await response.json();
+
+    if (user.isActive === false) {
+      alert("Your account has been banned Email Us at ibrahimkhaled1810@gmail.com for appeal");
+      return;
+    }
+
+    window.location.href = "../successful/success.html";
+  } catch (error) {
+    console.error("Error connecting to json-server:", error);
   }
-
-  if (user.isActive === false) {
-    alert("Your account has been banned Email Us at ibrahimkhaled1810@gmail.com for appeal");
-    return;
-  }
-
-
-
-      window.location.href = "../successful/success.html";
-   
-
 });
-

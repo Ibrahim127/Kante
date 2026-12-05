@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "json-server-auth db.json -r routes.json --watch",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -11,7 +12,10 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "bcrypt": "^6.0.0",
-    "json-server": "^1.0.0-beta.15"
+    "bootstrap": "^5.3.9",
+    "json-server": "^0.17.4"
+  },
+  "devDependencies": {
+    "json-server-auth": "^2.1.0"
   }
 }
