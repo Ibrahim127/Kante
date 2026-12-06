@@ -15,7 +15,7 @@
             <img src="../../Assets/logo.png">
             <input type="search" id="searchbar">
             <select id="categories">
-                <option value="" disabled selected>All categories</option>
+                <option value=""  selected>All categories</option>
                 <option value="consoles">Consoles</option>
                 <option value="games">Games</option>
                 <option value="controllers">Controllers</option>
@@ -26,7 +26,7 @@
             </select>
 
 
-
+            
 
             <select id="Sort">
                 <option value="" disabled selected>Sort by</option>
@@ -80,7 +80,7 @@
 
 
 
-</div>
+
 
 
 
@@ -108,7 +108,32 @@
                 </div>
         </footer>
 
+
+
+        
     </main>
+<dialog id="quickview">
+        <div class="qv-top">
+            <h2 id="qvTitle"></h2>
+            <button id="qvClose">X</button>
+        </div>
+
+        <div class="qv-body">
+            <img id="qvImg" alt="">
+            <div class="qv-info">
+                <span class="tag" id="qvCategory"></span>
+                <span class="stock" id="qvStock"></span>
+                <h1 id="qvPrice"></h1>
+                <p id="qvDesc"></p>
+                <p>Seller: <b id="qvSeller"></b></p>
+                <button id="qvAdd" class="primary">+ Add to Cart</button>
+            </div>
+        </div>
+    </dialog>
+
+
+
+    
 
 
     <script src="mainpage.js" type="module"></script>

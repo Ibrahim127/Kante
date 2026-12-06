@@ -3,23 +3,44 @@ const listAnchor = document.getElementById("listanchor");
 const listProductBtn = document.getElementById("list_product_btn");
 const welcometxt = document.getElementById("welcometxt")
 
+const productDetailsContainter = document.getElementById("quickview")
+
+
+const showProductDetails = function (element) {
+    document.getElementById("qvTitle").textContent = element.title
+    document.getElementById("qvImg").src = (element.image || "").replace(/^(\.\/|\/)?Assets\//i, "../../Assets/")
+    document.getElementById("qvCategory").textContent = element.category
+    document.getElementById("qvStock").textContent = element.stock > 0 ? `${element.stock} in stock` : "Out of stock"
+    document.getElementById("qvPrice").textContent = `$${element.price}`
+    document.getElementById("qvDesc").textContent = element.description
+    document.getElementById("qvSeller").textContent = element.sellerName
+    document.getElementById("qvAdd").disabled = element.stock === 0
+    productDetailsContainter.showModal()
+
+
+
+}
+
+document.getElementById("qvClose").addEventListener("click", () => productDetailsContainter.close())
+
+
 const token = localStorage.getItem("token")
 const userName = localStorage.getItem("user")
 const userType = localStorage.getItem("userType")
 const logout = function () {
 
-   let confirmed = confirm("Are you sure you want to logout?")
+    let confirmed = confirm("Are you sure you want to logout?")
 
-   if(confirmed){
-    localStorage.removeItem("token")
-    localStorage.removeItem("user")
-    localStorage.removeItem("userType")
-    location.reload()
-   }
-    
+    if (confirmed) {
+        localStorage.removeItem("token")
+        localStorage.removeItem("user")
+        localStorage.removeItem("userType")
+        location.reload()
+    }
+
 }
 
-let login = function(){
+let login = function () {
     location.href = "../login/login.html"
 }
 
@@ -33,7 +54,7 @@ if (!token) {
 }
 else if (token && userType == "user") {
 
-    welcometxt.textContent =`Hello ${userName}!`
+    welcometxt.textContent = `Hello ${userName}!`
 
 
     listAnchor.style.display = "none";
@@ -109,6 +130,11 @@ async function pageload() {
             let btn1 = document.createElement("button")
             btn1.className = "details"
             btn1.textContent = "Details"
+
+            btn1.addEventListener("click", () => showProductDetails(element))
+
+
+
 
             let btn2 = document.createElement("button")
             btn2.className = "primary"

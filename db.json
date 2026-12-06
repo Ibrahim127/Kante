@@ -35,7 +35,8 @@
       "price": 449,
       "stock": 6,
       "isApproved": true,
-      "image": "/Assets/ps5.jpg"
+      "image": "/Assets/ps5.jpg",
+      "sellerName": "Northline Games"
     },
     {
       "id": 2,
@@ -46,7 +47,8 @@
       "price": 329,
       "stock": 4,
       "isApproved": true,
-      "image": "/Assets/switcholed.jpg"
+      "image": "/Assets/switcholed.jpg",
+      "sellerName": "Northline Games"
     },
     {
       "id": 3,
@@ -57,7 +59,8 @@
       "price": 54,
       "stock": 15,
       "isApproved": true,
-      "image": "/Assets/zelda.jpg"
+      "image": "/Assets/zelda.jpg",
+      "sellerName": "Northline Games"
     },
     {
       "id": 4,
@@ -68,7 +71,8 @@
       "price": 39,
       "stock": 9,
       "isApproved": true,
-      "image": "/Assets/eldenring.jpg"
+      "image": "/Assets/eldenring.jpg",
+      "sellerName": "Northline Games"
     },
     {
       "id": 5,
@@ -79,7 +83,8 @@
       "price": 59,
       "stock": 14,
       "isApproved": true,
-      "image": "/Assets/xboxcontroller.jpg"
+      "image": "/Assets/xboxcontroller.jpg",
+      "sellerName": "Northline Games"
     },
     {
       "id": 6,
@@ -90,7 +95,8 @@
       "price": 79,
       "stock": 9,
       "isApproved": true,
-      "image": "/Assets/keychron.jpg"
+      "image": "/Assets/keychron.jpg",
+      "sellerName": "Northline Games"
     },
     {
       "id": 7,
@@ -101,7 +107,8 @@
       "price": 249,
       "stock": 3,
       "isApproved": true,
-      "image": "/Assets/sonyheadphones.jpg"
+      "image": "/Assets/sonyheadphones.jpg",
+      "sellerName": "Northline Games"
     },
     {
       "id": 8,
@@ -112,7 +119,8 @@
       "price": 49,
       "stock": 20,
       "isApproved": false,
-      "image": "/Assets/g502.jpg"
+      "image": "/Assets/g502.jpg",
+      "sellerName": "Northline Games"
     },
     {
       "id": 9,
@@ -123,7 +131,8 @@
       "price": 169,
       "stock": 0,
       "isApproved": false,
-      "image": "/Assets/dualsense.jpg"
+      "image": "/Assets/dualsense.jpg",
+      "sellerName": "Northline Games"
     },
     {
       "id": 10,
@@ -134,7 +143,8 @@
       "price": 24,
       "stock": 30,
       "isApproved": false,
-      "image": "/Assets/dualchargingdock.jpg"
+      "image": "/Assets/dualchargingdock.jpg",
+      "sellerName": "Northline Games"
     }
   ],
   "carts": [],
