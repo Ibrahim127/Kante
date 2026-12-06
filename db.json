@@ -1,27 +1,5 @@
 {
   "users": [
-    {
-      "email": "ibrahimkhaled1823110@gmail.com",
-      "password": "$2a$10$g7FCy1lQgcr.dF83C9yvguPILO5Q4JwJa7yXXakwy2bFjzM8AaEV.",
-      "name": "mahmoud",
-      "userType": "user",
-      "gender": "Male",
-      "dateOfBirth": "2004-10-13",
-      "role": "user",
-      "isActive": true,
-      "id": 2
-    },
-    {
-      "email": "ibrahimkhaled1123123810@gmail.com",
-      "password": "$2a$10$CKThRsIfgKc0PSZPE69AbuDYCp7EGu5NsF2/M35vI/Rd/aRUtst16",
-      "name": "mahmoud el sa3dawy",
-      "userType": "user",
-      "gender": "Male",
-      "dateOfBirth": "0004-10-13",
-      "role": "user",
-      "isActive": true,
-      "id": 3
-    }
   ],
   "categories": [
     {

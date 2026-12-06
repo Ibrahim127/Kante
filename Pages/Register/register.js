@@ -3,13 +3,7 @@
 if(localStorage.getItem("token")){
   window.location.replace("../mainpage/mainpage.html");
 }
-
-
-
 const form = document.getElementById("RegisterForm");
-
-
-
 
 form.addEventListener("submit", async (e) => {
   try {
@@ -49,18 +43,13 @@ form.addEventListener("submit", async (e) => {
 
     console.log("Registered successfully:", data);
 
-    const info = document.createElement("p");
-    info.textContent = "You have registered successfully! redirecting to login";
-    info.style.color = "green";
-
+  
     const rightSectionContent = document.getElementById("rightSectionContent");
     rightSectionContent.appendChild(info);
 
     form.reset();
 
-    setTimeout(() => {
       window.location.href = "../login/login.html";
-    }, 3000);
   } catch (error) {
     console.error("Error connecting to json-server:", error);
   }
