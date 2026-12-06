@@ -1,5 +1,11 @@
 const form = document.getElementById("loginForm");
 
+if(localStorage.getItem("token")){
+  window.location.replace("../mainpage/mainpage.html");
+}
+
+
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -21,12 +27,19 @@ form.addEventListener("submit", async (e) => {
       return;
     }
 
-    const { user } = await response.json();
-
+    const { accessToken ,user } = await response.json();
     if (user.isActive === false) {
       alert("Your account has been banned Email Us at ibrahimkhaled1810@gmail.com for appeal");
       return;
     }
+
+    localStorage.setItem("token", accessToken);
+
+    localStorage.setItem("user" , user.name)
+    
+    localStorage.setItem("userType" , user.userType)
+
+
 
     window.location.href = "../successful/success.html";
   } catch (error) {

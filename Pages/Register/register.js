@@ -1,4 +1,15 @@
+
+
+if(localStorage.getItem("token")){
+  window.location.replace("../mainpage/mainpage.html");
+}
+
+
+
 const form = document.getElementById("RegisterForm");
+
+
+
 
 form.addEventListener("submit", async (e) => {
   try {

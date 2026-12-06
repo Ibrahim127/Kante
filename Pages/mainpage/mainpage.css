@@ -20,8 +20,6 @@ main {
     min-height: 100vh;
 }
 
-/* ---------- header ---------- */
-/* ---------- header ---------- */
 header {
     background-color: #FDE6C4;
     display: flex;
@@ -65,7 +63,16 @@ header button {
 header select { appearance: none; padding-right: 40px; }
 header button:hover,
 header select:hover { background: #f5f5f0; }
+header p{
 
+    margin: 0;
+    padding: 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+
+}
 .cart { display: inline-flex; align-items: center; gap: 10px; }
 
 .login {
@@ -97,7 +104,7 @@ section {
 #herocontainer,
 #product_container {
     max-width: 1050px;
-    margin-inline: auto;       /* same width, so both edges line up */
+    margin-inline: auto;       
 }
 
 #herocontainer {
@@ -156,7 +163,6 @@ section {
     object-position: right center;
 }
 
-/* ---------- product grid ---------- */
 #product_container {
     margin-top: 32px;
     display: grid;
@@ -207,7 +213,9 @@ section {
 }
 .details { background: #fff; border-color: var(--line); font-weight: 600; }
 
-
+.details:hover {
+    background: #f5f5f0;
+}
 
 
 
@@ -245,7 +253,6 @@ footer img {
     font-weight: 500;
 }
 
-/* links on the right */
 #topdiv > div:last-child {
     display: flex;
     align-items: center;
@@ -269,7 +276,6 @@ footer > div:last-child p {
     font-weight: 500;
 }
 
-/* ---------- responsive ---------- */
 @media (max-width: 1000px) {
     header { flex-wrap: wrap; }
     #searchbar { order: 5; flex-basis: 100%; max-width: none; }

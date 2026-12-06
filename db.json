@@ -1,6 +1,17 @@
 {
   "users": [
  
+    {
+      "email": "ibrahimkhaled1823110@gmail.com",
+      "password": "$2a$10$g7FCy1lQgcr.dF83C9yvguPILO5Q4JwJa7yXXakwy2bFjzM8AaEV.",
+      "name": "mahmoud",
+      "userType": "user",
+      "gender": "Male",
+      "dateOfBirth": "2004-10-13",
+      "role": "user",
+      "isActive": true,
+      "id": 2
+    }
   ],
   "categories": [
     {
@@ -15,138 +26,117 @@
     }
   ],
   "products": [
- {
-    "id": 1,
-    "sellerId": 2,
-    "category": "consoles",
-    "title": "PlayStation 5 Slim",
-    "description": "Disc edition console with one DualSense controller, barely used.",
-    "price": 449,
-    "stock": 6,
-    "isApproved": true,
-    "image": "/Assets/ps5.jpg"
-  },
-  {
-    "id": 2,
-    "sellerId": 3,
-    "category": "consoles",
-    "title": "Nintendo Switch OLED",
-    "description": "White OLED model with dock and Joy-Con, includes carrying case.",
-    "price": 329,
-    "stock": 4,
-    "isApproved": true,
-    "image": "/Assets/switcholed.jpg"
-  },
-
-  
-  
-
-
-  {
-    "id": 3,
-    "sellerId": 2,
-    "category": "games",
-    "title": "The Legend of Zelda: Tears of the Kingdom",
-    "description": "Physical Switch cartridge in the original case, no scratches.",
-    "price": 54,
-    "stock": 15,
-    "isApproved": true,
-    "image": "/Assets/zelda.jpg"
-  },
-
-
-
-  {
-    "id": 4,
-    "sellerId": 3,
-    "category": "games",
-    "title": "Elden Ring (PS5)",
-    "description": "Standard edition disc with the original box and manual.",
-    "price": 39,
-    "stock": 9,
-    "isApproved": true,
-    "image": "/Assets/eldenring.jpg"
-  },
-  {
-    "id": 5,
-    "sellerId": 2,
-    "category": "controllers",
-    "title": "Xbox Wireless Controller",
-    "description": "Forest green, Bluetooth and USB-C, works on Xbox and PC.",
-    "price": 59,
-    "stock": 14,
-    "isApproved": true,
-    "image": "/Assets/xboxcontroller.jpg"
-  },
-  {
-    "id": 6,
-    "sellerId": 3,
-    "category": "pc-gaming",
-    "title": "Keychron K2 Mechanical Keyboard",
-    "description": "75% layout wireless keyboard with hot-swappable brown switches.",
-    "price": 79,
-    "stock": 9,
-    "isApproved": true,
-    "image": "/Assets/keychron.jpg"
-  },
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  {
-    "id": 7,
-    "sellerId": 2,
-    "category": "accessories",
-    "title": "Sony WH-1000XM5 Headphones",
-    "description": "Noise-cancelling wireless headset, 30 hour battery life.",
-    "price": 249,
-    "stock": 3,
-    "isApproved": true,
-    "image": "/Assets/sonyheadphones.jpg"
-  },
-  {
-    "id": 8,
-    "sellerId": 3,
-    "category": "pc-gaming",
-    "title": "Logitech G502 Gaming Mouse",
-    "description": "Wired mouse with 25,600 DPI sensor and 11 programmable buttons.",
-    "price": 49,
-    "stock": 20,
-    "isApproved": false,
-    "image": "/Assets/g502.jpg"
-  },
-  {
-    "id": 9,
-    "sellerId": 2,
-    "category": "controllers",
-    "title": "DualSense Edge Controller",
-    "description": "Pro controller for PS5 with back paddles and swappable stick caps.",
-    "price": 169,
-    "stock": 0,
-    "isApproved": false,
-    "image": "/Assets/dualsense.jpg"
-  },
-  {
-    "id": 10,
-    "sellerId": 3,
-    "category": "accessories",
-    "title": "Dual Controller Charging Dock",
-    "description": "Charging station for two PS5 controllers, LED indicators.",
-    "price": 24,
-    "stock": 30,
-    "isApproved": false,
-    "image": "/Assets/dualchargingdock.jpg"
-  }
-],
+    {
+      "id": 1,
+      "sellerId": 2,
+      "category": "consoles",
+      "title": "PlayStation 5 Slim",
+      "description": "Disc edition console with one DualSense controller, barely used.",
+      "price": 449,
+      "stock": 6,
+      "isApproved": true,
+      "image": "/Assets/ps5.jpg"
+    },
+    {
+      "id": 2,
+      "sellerId": 3,
+      "category": "consoles",
+      "title": "Nintendo Switch OLED",
+      "description": "White OLED model with dock and Joy-Con, includes carrying case.",
+      "price": 329,
+      "stock": 4,
+      "isApproved": true,
+      "image": "/Assets/switcholed.jpg"
+    },
+    {
+      "id": 3,
+      "sellerId": 2,
+      "category": "games",
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "description": "Physical Switch cartridge in the original case, no scratches.",
+      "price": 54,
+      "stock": 15,
+      "isApproved": true,
+      "image": "/Assets/zelda.jpg"
+    },
+    {
+      "id": 4,
+      "sellerId": 3,
+      "category": "games",
+      "title": "Elden Ring (PS5)",
+      "description": "Standard edition disc with the original box and manual.",
+      "price": 39,
+      "stock": 9,
+      "isApproved": true,
+      "image": "/Assets/eldenring.jpg"
+    },
+    {
+      "id": 5,
+      "sellerId": 2,
+      "category": "controllers",
+      "title": "Xbox Wireless Controller",
+      "description": "Forest green, Bluetooth and USB-C, works on Xbox and PC.",
+      "price": 59,
+      "stock": 14,
+      "isApproved": true,
+      "image": "/Assets/xboxcontroller.jpg"
+    },
+    {
+      "id": 6,
+      "sellerId": 3,
+      "category": "pc-gaming",
+      "title": "Keychron K2 Mechanical Keyboard",
+      "description": "75% layout wireless keyboard with hot-swappable brown switches.",
+      "price": 79,
+      "stock": 9,
+      "isApproved": true,
+      "image": "/Assets/keychron.jpg"
+    },
+    {
+      "id": 7,
+      "sellerId": 2,
+      "category": "accessories",
+      "title": "Sony WH-1000XM5 Headphones",
+      "description": "Noise-cancelling wireless headset, 30 hour battery life.",
+      "price": 249,
+      "stock": 3,
+      "isApproved": true,
+      "image": "/Assets/sonyheadphones.jpg"
+    },
+    {
+      "id": 8,
+      "sellerId": 3,
+      "category": "pc-gaming",
+      "title": "Logitech G502 Gaming Mouse",
+      "description": "Wired mouse with 25,600 DPI sensor and 11 programmable buttons.",
+      "price": 49,
+      "stock": 20,
+      "isApproved": false,
+      "image": "/Assets/g502.jpg"
+    },
+    {
+      "id": 9,
+      "sellerId": 2,
+      "category": "controllers",
+      "title": "DualSense Edge Controller",
+      "description": "Pro controller for PS5 with back paddles and swappable stick caps.",
+      "price": 169,
+      "stock": 0,
+      "isApproved": false,
+      "image": "/Assets/dualsense.jpg"
+    },
+    {
+      "id": 10,
+      "sellerId": 3,
+      "category": "accessories",
+      "title": "Dual Controller Charging Dock",
+      "description": "Charging station for two PS5 controllers, LED indicators.",
+      "price": 24,
+      "stock": 30,
+      "isApproved": false,
+      "image": "/Assets/dualchargingdock.jpg"
+    }
+  ],
   "carts": [],
   "orders": []
 }
