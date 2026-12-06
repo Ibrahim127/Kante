@@ -1,10 +1,66 @@
+let url =("http://localhost:3000/products?isApproved=true")
+let container = document.getElementById("product_container")
+container.innerHTML = ""
 const loginbutton = document.getElementById("loginbutton")
 const listAnchor = document.getElementById("listanchor");
 const listProductBtn = document.getElementById("list_product_btn");
 const welcometxt = document.getElementById("welcometxt")
-
 const productDetailsContainter = document.getElementById("quickview")
+const sortMenu = document.getElementById("Sort")
+const header = document.getElementById("header")
+const searchMenu =document.getElementById("searchbar")
+const categorySelect = document.getElementById("categories");
 
+async function fetchFilteredItems() {
+    const params = new URLSearchParams({
+        isApproved: "true"
+    });
+
+    const searchTerm = searchMenu.value.trim();
+    if (searchTerm) {
+        params.append("title_like", searchTerm);
+    }
+
+    if (categorySelect && categorySelect.value) {
+        params.append("category", categorySelect.value);
+    }
+
+    const sortValue = sortMenu.value; // "asc" or "desc"
+    if (sortValue) {
+        params.append("_sort", "price");
+        params.append("_order", sortValue);
+    }
+
+    url = `http://localhost:3000/products?${params.toString()}`;
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        const products = await response.json();
+
+        container.innerHTML = ""; // Clear previous cards before rendering new ones
+        products.forEach(element => {
+            buildGrid(element);
+        });
+    } catch (error) {
+        console.error("Failed to fetch filtered products:", error);
+    }
+}
+//event delegation
+header.addEventListener("input", (event) => {
+    if (event.target.id === "searchbar") {
+        fetchFilteredItems();
+    }
+});
+
+//event delegation
+header.addEventListener("change", (event) => {
+    if (event.target.id === "Sort" || event.target.id === "categories") {
+        fetchFilteredItems();
+    }
+});
 
 const showProductDetails = function (element) {
     document.getElementById("qvTitle").textContent = element.title
@@ -16,9 +72,6 @@ const showProductDetails = function (element) {
     document.getElementById("qvSeller").textContent = element.sellerName
     document.getElementById("qvAdd").disabled = element.stock === 0
     productDetailsContainter.showModal()
-
-
-
 }
 
 document.getElementById("qvClose").addEventListener("click", () => productDetailsContainter.close())
@@ -62,40 +115,21 @@ else if (token && userType == "user") {
 
     loginbutton.textContent = "Log out"
     loginbutton.onclick = logout
-
-
 }
-
 else if (token && userType == "seller") {
 
     loginbutton.textContent = "Log out"
     loginbutton.onclick = logout
-
-
 }
 
 
 
-
-
-async function pageload() {
-    try {
-        let response = await fetch("http://localhost:3000/products?isApproved=true")
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        let products = await response.json();
-
-        let container = document.getElementById("product_container")
-        container.innerHTML = ""
+const buildGrid =function (element){
 
 
 
 
-
-        products.forEach(element => {
-
-            let card = document.createElement("article")
+let card = document.createElement("article")
             card.className = "card"
 
             let img = document.createElement("img")
@@ -151,12 +185,23 @@ async function pageload() {
 
 
 
+}
+
+
+
+async function pageload() {
+    try {
+        let response = await fetch(url)
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        let products = await response.json();
+
+        products.forEach(element => {
+
+            buildGrid(element)
+
         });
-
-
-
-
-
     }
     catch (error) {
         console.error("Failed to load products:", error);
