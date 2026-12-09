@@ -87,7 +87,7 @@ h2 {
     margin-bottom: 28px;
 }
 
-#loginForm {
+#RegisterForm {
     display: flex;
     flex-direction: column;
 }

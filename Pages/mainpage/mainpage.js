@@ -21,7 +21,6 @@ const loadProducts = () =>
     fetchFilteredItems(searchMenu, sortMenu, categorySelect, container, openDetails)
 
 
-loadProducts();
 
 
 
@@ -118,7 +117,7 @@ addListdialouge.addEventListener("close", () => {
     form.reset();
     storedImg = "";
     imagefield.src = "";
-    fileNameLabel.textContent = "";
+    fileNameLabel.textContent = "No file chosen.";
 });
 
 
@@ -150,6 +149,8 @@ itemImg.addEventListener("change", async () => {
     //convert into base64 
     // for posting into jsonServer
     storedImg = await convertIntoBase64(chosenImg)
+
+    URL.revokeObjectURL(previewOnlyImg)
 }
 )
 
@@ -195,7 +196,7 @@ form.addEventListener("submit", async (e) => {
         if (!res.ok) {
             //for the jwt token expired error
             //json server auth saves the token for 1 hour by default
-            if (response.status === 401) {
+            if (res.status === 401) {
                 alert("Your session has expired. Please log in again.");
                 localStorage.removeItem("token");
                 localStorage.removeItem("user");
