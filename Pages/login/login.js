@@ -38,7 +38,8 @@ form.addEventListener("submit", async (e) => {
     localStorage.setItem("user" , user.name)
     
     localStorage.setItem("userType" , user.userType)
-
+    if(user.userType=="seller")
+    localStorage.setItem("sellerID" , user.id)
 
 
     window.location.href = "../successful/success.html";

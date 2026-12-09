@@ -131,6 +131,71 @@
         </div>
     </dialog>
 
+<dialog id="listing_dialog">
+
+    <div class="dlg-head">
+        <div>
+            <p class="eyebrow-label">SELL ON KANTE</p>
+            <h1>List a product</h1>
+            <h3>Add your gear to Kante. New listings are reviewed before they appear in the shop.</h3>
+        </div>
+        <button type="button" id="closebtn" aria-label="Close">&times;</button>
+    </div>
+
+    <form id="addListForm">
+        <div class="field">
+            <label for="addli_title">Title</label>
+            <input id="addli_title" required>
+        </div>
+
+        <div class="row3">
+            <div class="field">
+                <label for="addli_category">Category</label>
+                <select name="category" id="addli_category">
+                    <option value="consoles">Consoles</option>
+                    <option value="games">Games</option>
+                    <option value="controllers">Controllers</option>
+                    <option value="pc_gaming">PC Gaming</option>
+                    <option value="accessories">Accessories</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="addli_price">Price (USD)</label>
+                <input type="number" id="addli_price" min="0" step="0.01" required>
+            </div>
+            <div class="field">
+                <label for="addli_stock">Stock</label>
+                <input type="number" id="addli_stock" min="0" step="1" required>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="addli_Description">Description</label>
+            <textarea id="addli_Description" rows="3"></textarea>
+        </div>
+
+        <div class="field">
+            <label for="addli_imageUpload">Product image</label>
+            <div id="addli_imgUploadContainer">
+                <img id="addli_preview" alt="">
+                <div class="file-info">
+                    <b id="addli_filename">No file chosen</b>
+                    <small>JPG or PNG</small>
+                </div>
+                <input type="file" id="addli_imageUpload" name="image" accept="image/*"  hidden>
+                <button type="button" id="addli_replace">Replace file</button>
+            </div>
+        </div>
+
+        <div class="dlg-foot">
+            <p>Changes apply to this listing.</p>
+            <div class="dlg-actions">
+                <button type="button" id="addli_cancel">Cancel</button>
+                <button type="submit" id="addli_saveChanges">Save Changes</button>
+            </div>
+        </div>
+    </form>
+</dialog>
 
 
     

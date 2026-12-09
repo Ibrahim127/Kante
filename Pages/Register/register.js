@@ -10,11 +10,12 @@ form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const accountType = form.querySelector('input[name="accountType"]:checked')?.value;
+    
     if (!accountType) {
       alert("Please select an account type.");
       return;
     }
-
+    
     const payload = {
       name: document.getElementById("RegisterFullName").value.trim(),
       email: document.getElementById("email_register").value.trim().toLowerCase(),
@@ -42,10 +43,6 @@ form.addEventListener("submit", async (e) => {
     }
 
     console.log("Registered successfully:", data);
-
-  
-    const rightSectionContent = document.getElementById("rightSectionContent");
-    rightSectionContent.appendChild(info);
 
     form.reset();
 
