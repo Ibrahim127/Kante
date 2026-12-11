@@ -1,9 +1,8 @@
-import {logout, login,convertIntoBase64, fetchFilteredItems } from "../../js/mainPageModules.js"
+import {authintecate_user,event_interaction ,logout, login,convertIntoBase64, fetchFilteredItems } from "../../js/mainPageModules.js"
 
+
+const sellerID = localStorage.getItem("sellerID")
 const container = document.getElementById("product_container")
-const loginbutton = document.getElementById("loginbutton")
-const listProductBtn = document.getElementById("list_product_btn");
-const welcometxt = document.getElementById("welcometxt")
 const sortMenu = document.getElementById("Sort")
 const header = document.getElementById("header")
 const searchMenu = document.getElementById("searchbar")
@@ -16,75 +15,11 @@ const loadProducts = () =>
 
 
 
-//SECTION   Event Delegation
-header.addEventListener("input", (event) => {
-    if (event.target.id === "searchbar") {
-        loadProducts();
-    }
-});
-
-header.addEventListener("change", (event) => {
-    if (event.target.id === "Sort" || event.target.id === "categories") {
-        loadProducts();
-    }
-});
-
-header.addEventListener("click", (event) => {
-    if (event.target.id === "list_product_btn" || event.target.id === "list_product_btn") {
-        addListdialouge.showModal();
-    }
-    else if(event.target.id === "mylistings_btn")
-        location.href="../mylistings/mylistings.html"
-});
-addListdialouge.addEventListener("click", (event) => {
-
-    if (event.target.id === "closebtn" || event.target.id === "addli_cancel")
-        addListdialouge.close()
-})
-
-footer.addEventListener("click",(e)=>{
-
-    if(e.target.id ==="listanchor")
-                addListdialouge.showModal();
-    
-
-})  
-
-
-
+//SECTION   Event Delegation header and footer btns
+event_interaction(header,addListdialouge,footer)
 
 //SECTION  AUTH logic (know whats the type of the user on the mainpage)
-const token = localStorage.getItem("token")
-const userName = localStorage.getItem("user")
-const userType = localStorage.getItem("userType")
-const sellerID = localStorage.getItem("sellerID")
-
-
-if (!token) {
-
-
-    listAnchor.style.display = "none";
-    listProductBtn.style.display = "none";
-    loginbutton.onclick = login
-
-}
-else if (token && userType == "user") {
-
-    welcometxt.textContent = `Hello ${userName}!`
-
-
-    listAnchor.style.display = "none";
-    listProductBtn.style.display = "none";
-
-    loginbutton.textContent = "Log out"
-    loginbutton.onclick = logout
-}
-else if (token && userType == "seller") {
-    welcometxt.textContent = `Hello ${userName}!`
-
-    loginbutton.textContent = "Log out"
-    loginbutton.onclick = logout
-}
+authintecate_user()
 
 
 //SECTION  post addlist formdata to db

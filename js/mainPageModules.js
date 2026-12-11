@@ -65,7 +65,7 @@ export const buildGrid = function (element, container) {
     div3.className = "row"
 
     let btn1 = document.createElement("button")
-    btn1.className = "details"
+    btn1.className = "details" 
     btn1.textContent = "Details"
 
     btn1.addEventListener("click", () => showProductDetails(element))
@@ -139,3 +139,82 @@ export  function convertIntoBase64(file){
      })
 }
 
+export function event_interaction(header,addListdialouge,footer){
+    header.addEventListener("input", (event) => {
+    if (event.target.id === "searchbar") {
+        loadProducts();
+    }
+});
+
+header.addEventListener("change", (event) => {
+    if (event.target.id === "Sort" || event.target.id === "categories") {
+        loadProducts();
+    }
+});
+
+header.addEventListener("click", (event) => {
+    if (event.target.id === "list_product_btn" || event.target.id === "list_product_btn") {
+        addListdialouge.showModal();
+    }
+    else if(event.target.id === "mylistings_btn")
+        location.href="../mylistings/mylistings.html"
+});
+addListdialouge.addEventListener("click", (event) => {
+
+    if (event.target.id === "closebtn" || event.target.id === "addli_cancel")
+        addListdialouge.close()
+})
+
+footer.addEventListener("click",(e)=>{
+
+    if(e.target.id ==="listanchor")
+                addListdialouge.showModal();
+    
+
+})  
+
+}
+
+
+
+export function authintecate_user(){
+
+const token = localStorage.getItem("token")
+const userName = localStorage.getItem("user")
+const userType = localStorage.getItem("userType")
+const loginbutton = document.getElementById("loginbutton")
+const listProductBtn = document.getElementById("list_product_btn");
+const welcometxt = document.getElementById("welcometxt")
+const listAnchor = document.getElementById("listanchor")
+const mylistings_btn = document.getElementById("mylistings_btn")
+
+if (!token) {
+
+
+    listAnchor.style.display = "none";
+    listProductBtn.style.display = "none";
+        mylistings_btn.style.display = "none";
+
+    loginbutton.onclick = login
+
+}
+else if (token && userType == "user") {
+
+    welcometxt.textContent = `Hello ${userName}!`
+
+
+    listAnchor.style.display = "none";
+    listProductBtn.style.display = "none";
+    mylistings_btn.style.display = "none";
+    loginbutton.textContent = "Log out"
+    loginbutton.onclick = logout
+}
+else if (token && userType == "seller") {
+    welcometxt.textContent = `Hello ${userName}!`
+
+    loginbutton.textContent = "Log out"
+    loginbutton.onclick = logout
+}
+
+    
+}

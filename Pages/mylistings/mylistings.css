@@ -1,0 +1,239 @@
+:root {
+    --orange: #f97316;
+    --orange-dark: #ea6a0a;
+    --ink: #1e293b;
+    --line: #e2e2dc;
+    --muted: #64748b;
+    --blue: #1e3a8a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+}
+
+button, input {
+    font: inherit;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+/* ---------- header ---------- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 32px;
+    background: #FDE6C4;
+    border-bottom: 2px solid #f0d3a6;
+}
+header img { height: 64px; }
+header a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* ---------- page ---------- */
+section {
+    flex: 1;
+    padding: 32px 16px 48px;
+    background: #faf8f4;
+}
+#page_wrap {
+    max-width: 1050px;
+    margin-inline: auto;
+}
+
+.eyebrow {
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--blue);
+}
+#title_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+h1 {
+    margin-bottom: 4px;
+    font-size: 36px;
+}
+.subtitle { color: var(--muted); }
+
+#listing_count {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 13px;
+}
+
+
+/* ---------- cards ---------- */
+#product_container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.lc-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e8e6e0;
+    border-radius: 12px;
+}
+.lc-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #f1f0f7;
+}
+.lc-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+    padding: 12px;
+}
+
+.lc-tag {
+    align-self: flex-start;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #e8eefc;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 600;
+}
+.lc-title {
+    flex: 1;
+    font-size: 16px;
+}
+
+.lc-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.lc-price { font-size: 22px; }
+.lc-stock { font-size: 12px; color: #166534; }
+
+.lc-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.lc-badge.approved { background: #dcfce7; color: #166534; }
+.lc-badge.pending  { background: #fef3c7; color: #92400e; }
+
+
+/* ---------- card buttons and stock editor ---------- */
+.lc-edit,
+.lc-stockbtn {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.lc-edit:hover { background: #f5f5f0; }
+
+.lc-stockedit {
+    display: flex;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #e8e6e0;
+}
+.lc-stockinput {
+    width: 72px;
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f8f8fc;
+}
+.lc-stockinput:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+.lc-stockbtn {
+    flex: 1;
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+}
+.lc-stockbtn:hover { background: var(--orange-dark); }
+.lc-stockbtn:disabled { opacity: 0.5; cursor: wait; }
+
+.lc-note { font-size: 12px; color: #166534; }
+.lc-note.error { color: #991b1b; }
+.lc-note:empty { display: none; }
+
+
+/* ---------- footer ---------- */
+footer {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 22px 8%;
+    background: #F7C572;
+}
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.brand img { height: 36px; }
+.brand p { font-size: 17px; font-weight: 500; }
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+footer a {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+}
+footer a:hover { text-decoration: underline; }
+footer > p { font-size: 15px; font-weight: 500; }
+
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+    .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+}
