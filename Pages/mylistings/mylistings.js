@@ -1,4 +1,6 @@
 
+import { updateProductDetails } from "../../js/mylistingpageModules.js"
+
 //SECTION  AUTHENTICATE USER
 const sellerID = localStorage.getItem("sellerID")
 if (!sellerID)
@@ -33,57 +35,103 @@ fetchProducts(sellerID)
 
 //SECTION  Build the grid with fetched products
 
+
 function buildGrid(products) {
     const container = document.getElementById("product_container");
-    container.innerHTML = "";
+    const countBadge = document.getElementById("listing_count");
 
-    const countBadge = document.getElementById("listing_count")
-    products.length ? countBadge.textContent = `${products.length} listings` : countBadge.textContent = `0 listing`
+    container.replaceChildren();
 
     if (!products || products.length === 0) {
-        container.innerHTML = "<p>No products found for this seller.</p>";
+        countBadge.textContent = "0 listings";
+        const p = document.createElement("p");
+        p.textContent = "No products found for this seller.";
+        container.append(p);
         return;
     }
 
-    let html = "";
+    countBadge.textContent = `${products.length} ${products.length === 1 ? "listing" : "listings"}`;
 
     products.forEach((element) => {
-        const imgSrc = (element.image).replace(
-            /^(\.\/|\/)?Assets\//i,
-            "../../Assets/"
-        );
+        const card = document.createElement("article");
+        card.className = "lc-card";
+        card.dataset.id = element.id;
+
+        const img = document.createElement("img");
+        img.className = "lc-img";
+        img.src = (element.image || "").replace(/^(\.\/|\/)?Assets\//i, "../../Assets/");
+        img.alt = element.title;
+
+        const info = document.createElement("div");
+        info.className = "lc-info";
+
+        const tag = document.createElement("span");
+        tag.className = "lc-tag";
+        tag.textContent = element.category;
+
+        const title = document.createElement("h3");
+        title.className = "lc-title";
+        title.textContent = element.title;
+
+        const priceLine = document.createElement("div");
+        priceLine.className = "lc-line";
+
+        const price = document.createElement("b");
+        price.className = "lc-price";
+        price.textContent = `$${Number(element.price).toFixed(2)}`;
+
+        const stock = document.createElement("span");
+        stock.className = "lc-stock";
+        stock.textContent = `${element.stock} in stock`;
+
+        priceLine.append(price, stock);
+
+        const actionLine = document.createElement("div");
+        actionLine.className = "lc-line";
+
+        const badge = document.createElement("span");
         const badgeClass = element.isApproved ? "approved" : "pending";
-        const badgeText = element.isApproved ? "Approved" : "Pending";
-            //so each card has the same id as the id of the product to be used in patching
-        html += `
-      <article class="lc-card" data-id="${element.id}">
-        <img class="lc-img" src="${imgSrc}" alt="${element.title}">
+        badge.className = `lc-badge ${badgeClass}`;
+        badge.textContent = element.isApproved ? "Approved" : "Pending";
 
-        <div class="lc-info">
-          <span class="lc-tag">${element.category}</span>
-          <h3 class="lc-title">${element.title}</h3>
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "lc-edit";
+        editBtn.textContent = "Edit product";
+        editBtn.addEventListener("click", () => updateProductDetails(element))
 
-          <div class="lc-line">
-            <b class="lc-price">$${Number(element.price).toFixed(2)}</b>
-            <span class="lc-stock">${element.stock} in stock</span>
-          </div>
+        actionLine.append(badge, editBtn);
 
-          <div class="lc-line">
-            <span class="lc-badge ${badgeClass}">${badgeText}</span>
-            <button type="button" class="lc-edit">Edit product</button>
-          </div>
+        const stockEdit = document.createElement("div");
+        stockEdit.className = "lc-stockedit";
 
-          <div class="lc-stockedit">
-            <input class="lc-stockinput" type="number" min="0" step="1" value="${element.stock}" aria-label="Stock">
-            <button type="button" class="lc-stockbtn">Update stock</button>
-          </div>
-          <span class="lc-note"></span>
-        </div>
-      </article>
-    `;
+        const stockInput = document.createElement("input");
+        stockInput.className = "lc-stockinput";
+        stockInput.type = "number";
+        stockInput.min = "0";
+        stockInput.step = "1";
+        stockInput.value = element.stock;
+        stockInput.setAttribute("aria-label", "Stock");
+
+        const stockBtn = document.createElement("button");
+        stockBtn.type = "button";
+        stockBtn.className = "lc-stockbtn";
+        stockBtn.textContent = "Update stock";
+
+        stockEdit.append(stockInput, stockBtn);
+
+        const note = document.createElement("span");
+        note.className = "lc-note";
+
+        info.append(tag, title, priceLine, actionLine, stockEdit, note);
+        card.append(img, info);
+        container.append(card);
+
     });
-    container.innerHTML = html;
 }
+
+
+
 
 async function sellerPage() {
     const products = await fetchProducts(sellerID);
@@ -100,9 +148,10 @@ sellerPage();
 const productContainer = document.getElementById("product_container");
 productContainer.addEventListener("click", async (e) => {
     const updateStockBtn = e.target.closest(".lc-stockbtn");
+
     if (!updateStockBtn) return;
 
-   
+
     const card = updateStockBtn.closest(".lc-card");
     const input = card.querySelector(".lc-stockinput");
     const stockLabel = card.querySelector(".lc-stock");
@@ -115,7 +164,7 @@ productContainer.addEventListener("click", async (e) => {
         return;
     }
 
-      try {
+    try {
         const res = await fetch(`http://localhost:3000/products/${card.dataset.id}`, {
             method: "PATCH",
             headers: {
@@ -124,12 +173,26 @@ productContainer.addEventListener("click", async (e) => {
             },
             body: JSON.stringify({ stock: newStock })
         });
-        if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+        if (!res.ok) {
+            if (res.status === 401) {
+                alert("Sesion Expired! Please log in again.")
+                localStorage.removeItem("token")
+                localStorage.removeItem("user")
+                localStorage.removeItem("userType")
+                localStorage.removeItem("sellerID");
+
+                location.href = "../login/login.html"
+            }
+
+            throw new Error(`HTTP error! Status: ${res.status}`);
+
+        }
+
 
         stockLabel.textContent = `${newStock} in stock`;
     } catch (error) {
+
         console.error(error);
-    } finally {
     }
 
 
@@ -138,3 +201,4 @@ productContainer.addEventListener("click", async (e) => {
 
 
 //SECTION   Edit product button
+

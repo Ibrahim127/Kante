@@ -85,29 +85,18 @@ header select:hover {
 }
 
 header p {
-
     margin: 0;
     padding: 0 6px;
     font-size: 17px;
     font-weight: 600;
     color: var(--ink);
     white-space: nowrap;
-
 }
 
 .cart {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-}
-
-.login {
-    border: 0;
-    background: none;
-    color: #1e3a8a;
-    font-size: 17px;
-    font-weight: 700;
-    padding: 0 10px;
 }
 
 #list_product_btn {
@@ -194,8 +183,7 @@ section {
     height: 36px;
     padding: 0 14px;
     border: 0;
-    border-radius:
-        8px;
+    border-radius: 8px;
     font-size: 13px;
     cursor: pointer;
 }
@@ -296,8 +284,6 @@ section {
     background: #f5f5f0;
 }
 
-
-
 footer {
     background-color: #F7C572;
     display: flex;
@@ -324,7 +310,6 @@ footer {
 
 footer img {
     height: 64px;
-    margin-top: 0;
 }
 
 #leftdiv p {

@@ -29,13 +29,11 @@ main {
     top: 40px;
     left: 40px;
     width: 140px;
-    height: auto;
     object-fit: contain;
 }
 
 #login_gif {
     width: min(400px, 80%);
-    height: auto;
     max-height: 400px;
     object-fit: contain;
     filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.12));

@@ -17,7 +17,7 @@ body {
     color: var(--ink);
 }
 
-button, input {
+button, input, select, textarea {
     font: inherit;
 }
 
@@ -26,7 +26,6 @@ main {
     flex-direction: column;
     min-height: 100vh;
 }
-
 
 /* ---------- header ---------- */
 header {
@@ -82,7 +81,6 @@ h1 {
     background: #fff;
     font-size: 13px;
 }
-
 
 /* ---------- cards ---------- */
 #product_container {
@@ -145,6 +143,138 @@ h1 {
 .lc-badge.approved { background: #dcfce7; color: #166534; }
 .lc-badge.pending  { background: #fef3c7; color: #92400e; }
 
+/* ---------- edit product dialog ---------- */
+#editProductDialog {
+    margin: auto;
+    inset: 0;
+    width: min(620px, 92vw);
+    padding: 28px;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    color: var(--ink);
+}
+#editProductDialog[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+#editProductDialog::backdrop {
+    background: rgba(15, 23, 42, 0.45);
+}
+
+#top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+#editProductDialog p,
+#editProductDialog small {
+    color: var(--muted);
+}
+
+#editProductDialog label {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#editProductDialog input,
+#editProductDialog select,
+#editProductDialog textarea,
+#editProductDialog button {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+}
+
+#editProductDialog button {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* ---------- dialog bottom: image upload + actions ---------- */
+#bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#edp_imgUploadContainer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #faf8f4;
+}
+
+#epd_preview {
+    width: 82px;
+    height: 54px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #f1f0f7;
+}
+
+.file-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.file-info b {
+    font-size: 14px;
+    color: var(--ink);
+}
+.file-info small {
+    font-size: 12px;
+}
+
+.edp-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+.edp-foot p {
+    font-size: 13px;
+}
+
+.edp-actions {
+    display: flex;
+    gap: 10px;
+}
+
+#editProductDialog #epd_replace,
+#editProductDialog #epd_cancel,
+#editProductDialog #epd_saveChanges {
+    padding: 10px 18px;
+    font-size: 14px;
+    color: var(--ink);
+}
+#editProductDialog #epd_replace:hover,
+#editProductDialog #epd_cancel:hover {
+    background: #f5f5f0;
+}
+#editProductDialog #epd_saveChanges {
+    background: var(--orange);
+    border-color: var(--orange);
+    font-weight: 700;
+}
+#editProductDialog #epd_saveChanges:hover {
+    background: var(--orange-dark);
+    border-color: var(--orange-dark);
+}
 
 /* ---------- card buttons and stock editor ---------- */
 .lc-edit,
@@ -193,7 +323,6 @@ h1 {
 .lc-note.error { color: #991b1b; }
 .lc-note:empty { display: none; }
 
-
 /* ---------- footer ---------- */
 footer {
     display: flex;
@@ -227,7 +356,6 @@ footer a {
 }
 footer a:hover { text-decoration: underline; }
 footer > p { font-size: 15px; font-weight: 500; }
-
 
 /* ---------- phones ---------- */
 @media (max-width: 700px) {

@@ -44,7 +44,85 @@
                 </nav>
             </div>
             <p>© 2026 Kante Marketplace</p>
+
         </footer>
+
+
+        <dialog id="editProductDialog">
+            <div id="top">
+                <div id="toptext">
+                    <p>SELL ON KANTE</p>
+                    <h1>Edit product</h1>
+                    <p>Update the details or stock for your listing</p>
+                </div>
+
+                <div id="topclosebtn">
+                    <button id="epd_close">X</button>
+                </div>
+            </div>
+            <div id="middle">
+
+                <form>
+                    <label>
+                        Title
+                        <input type="text" id="epd_title" />
+                        `</label>
+
+                    <label>
+                        Category
+                        <select name="category" id="epd_category">
+                            <option value="consoles">Consoles</option>
+                            <option value="games">Games</option>
+                            <option value="controllers">Controllers</option>
+                            <option value="pc-gaming">PC Gaming</option>
+                            <option value="accessories">Accessories</option>
+                        </select>
+                    </label>
+                    <label>
+                        Price (USD)
+                        <input type="number" id="epd_price" min="0" step="0.01" required>
+                    </label>
+                    <label>
+                        Description
+                        <textarea id="epd_description" rows="3"></textarea>
+
+                    </label>
+
+            </div>
+
+            </div>
+            <div id="bottom">
+                <label for="edp_imageUpload">Product image</label>
+                <div id="edp_imgUploadContainer">
+                    <img id="epd_preview" alt="">
+                    <div class="file-info">
+                        <b id="epd_filename">No file chosen</b>
+                        <small>JPG or PNG</small>
+                    </div>
+                    <input type="file" id="epd_imageUpload" name="image" accept="image/*" hidden>
+                    <button type="button" id="epd_replace">Replace file</button>
+                </div>
+            </div>
+
+            <div class="edp-foot">
+                <p>Changes apply to this listing.</p>
+                <div class="edp-actions">
+                    <button type="button" id="epd_cancel">Cancel</button>
+                    <button type="submit" id="epd_saveChanges">Save Changes</button>
+                </div>
+            </div>
+            </form>
+            </div>
+
+            </form>
+
+
+
+
+
+        </dialog>
+
+
     </main>
 
     <script src="mylistings.js" type="module"></script>

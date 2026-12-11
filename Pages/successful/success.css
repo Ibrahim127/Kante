@@ -30,7 +30,6 @@ header {
 
 #logo {
     width: 140px;
-    height: auto;
     object-fit: contain;
 }
 
@@ -44,7 +43,6 @@ header {
 
 #success_gif {
     width: min(220px, 60vw);
-    height: auto;
     object-fit: contain;
 }
 
@@ -68,5 +66,4 @@ h2 {
     h2 {
         font-size: 40px;
     }
-
 }
