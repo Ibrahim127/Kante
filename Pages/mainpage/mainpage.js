@@ -1,25 +1,17 @@
-import { showProductDetails, convertIntoBase64, fetchFilteredItems } from "../../js/mainPageModules.js"
+import {logout, login,convertIntoBase64, fetchFilteredItems } from "../../js/mainPageModules.js"
 
 const container = document.getElementById("product_container")
 const loginbutton = document.getElementById("loginbutton")
-const listAnchor = document.getElementById("listanchor");
 const listProductBtn = document.getElementById("list_product_btn");
 const welcometxt = document.getElementById("welcometxt")
-const productDetailsContainter = document.getElementById("quickview")
 const sortMenu = document.getElementById("Sort")
 const header = document.getElementById("header")
 const searchMenu = document.getElementById("searchbar")
 const categorySelect = document.getElementById("categories");
 const addListdialouge = document.getElementById("listing_dialog")
-
-
-container.innerHTML = ""
-
-const openDetails = (element) => showProductDetails(element, productDetailsContainter)
-
+const footer = document.getElementById("footer")
 const loadProducts = () =>
-    fetchFilteredItems(searchMenu, sortMenu, categorySelect, container, openDetails)
-
+    fetchFilteredItems(searchMenu, sortMenu, categorySelect, container)
 
 
 
@@ -38,18 +30,27 @@ header.addEventListener("change", (event) => {
 });
 
 header.addEventListener("click", (event) => {
-    if (event.target.id === "list_product_btn") {
+    if (event.target.id === "list_product_btn" || event.target.id === "list_product_btn") {
         addListdialouge.showModal();
     }
+    else if(event.target.id === "mylistings_btn")
+        location.href="../mylistings/mylistings.html"
 });
 addListdialouge.addEventListener("click", (event) => {
 
     if (event.target.id === "closebtn" || event.target.id === "addli_cancel")
         addListdialouge.close()
-
 })
 
-document.getElementById("qvClose").addEventListener("click", () => productDetailsContainter.close())
+footer.addEventListener("click",(e)=>{
+
+    if(e.target.id ==="listanchor")
+                addListdialouge.showModal();
+    
+
+})  
+
+
 
 
 //SECTION  AUTH logic (know whats the type of the user on the mainpage)
@@ -57,24 +58,8 @@ const token = localStorage.getItem("token")
 const userName = localStorage.getItem("user")
 const userType = localStorage.getItem("userType")
 const sellerID = localStorage.getItem("sellerID")
-const logout = function () {
 
-    let confirmed = confirm("Are you sure you want to logout?")
 
-    if (confirmed) {
-        localStorage.removeItem("token")
-        localStorage.removeItem("user")
-        localStorage.removeItem("userType")
-        localStorage.removeItem("sellerID");
-
-        location.reload()
-    }
-
-}
-
-let login = function () {
-    location.href = "../login/login.html"
-}
 if (!token) {
 
 
@@ -132,7 +117,7 @@ itemImg.addEventListener("change", async () => {
     if (!chosenImg) return;
 
     if (!regex.test(chosenImg.type)) {
-        console.log("try adding a photo again");
+        alert("try adding a photo again");
         itemImg.value = "";
         storedImg = "";
         return;

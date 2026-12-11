@@ -1,4 +1,39 @@
-export const buildGrid = function (element, container, onDetails) {
+
+export const logout = function () {
+
+    let confirmed = confirm("Are you sure you want to logout?")
+
+    if (confirmed) {
+        localStorage.removeItem("token")
+        localStorage.removeItem("user")
+        localStorage.removeItem("userType")
+        localStorage.removeItem("sellerID");
+
+        location.reload()
+    }
+
+}
+
+export let login = function () {
+    location.href = "../login/login.html"
+}
+
+export const showProductDetails = function (element) {
+    const productDetailsContainter = document.getElementById("quickview")
+    document.getElementById("qvTitle").textContent = element.title
+    document.getElementById("qvImg").src = (element.image || "").replace(/^(\.\/|\/)?Assets\//i, "../../Assets/")
+    document.getElementById("qvCategory").textContent = element.category
+    document.getElementById("qvStock").textContent = element.stock > 0 ? `${element.stock} in stock` : "Out of stock"
+    document.getElementById("qvPrice").textContent = `$${element.price}`
+    document.getElementById("qvDesc").textContent = element.description
+    document.getElementById("qvSeller").textContent = element.sellerName
+    document.getElementById("qvAdd").disabled = element.stock === 0
+    document.getElementById("qvClose").addEventListener("click", () => productDetailsContainter.close())
+
+    productDetailsContainter.showModal()
+}
+
+export const buildGrid = function (element, container) {
     let card = document.createElement("article")
     card.className = "card"
 
@@ -33,7 +68,7 @@ export const buildGrid = function (element, container, onDetails) {
     btn1.className = "details"
     btn1.textContent = "Details"
 
-    btn1.addEventListener("click", () => onDetails(element))
+    btn1.addEventListener("click", () => showProductDetails(element))
 
     let btn2 = document.createElement("button")
     btn2.className = "primary"
@@ -49,23 +84,7 @@ export const buildGrid = function (element, container, onDetails) {
 
 
 
-export const showProductDetails = function (element, productDetailsContainter) {
-    document.getElementById("qvTitle").textContent = element.title
-    document.getElementById("qvImg").src = (element.image || "").replace(/^(\.\/|\/)?Assets\//i, "../../Assets/")
-    document.getElementById("qvCategory").textContent = element.category
-    document.getElementById("qvStock").textContent = element.stock > 0 ? `${element.stock} in stock` : "Out of stock"
-    document.getElementById("qvPrice").textContent = `$${element.price}`
-    document.getElementById("qvDesc").textContent = element.description
-    document.getElementById("qvSeller").textContent = element.sellerName
-    document.getElementById("qvAdd").disabled = element.stock === 0
-    productDetailsContainter.showModal()
-}
-
-
-
-
-
-export async function fetchFilteredItems(searchMenu, sortMenu, categorySelect, container, openDetails) {
+export async function fetchFilteredItems(searchMenu, sortMenu, categorySelect, container) {
     const params = new URLSearchParams({
         isApproved: "true"
     });
@@ -100,7 +119,7 @@ export async function fetchFilteredItems(searchMenu, sortMenu, categorySelect, c
             return;
         }
         products.forEach(element => {
-            buildGrid(element, container, openDetails);
+            buildGrid(element, container);
         });
     } catch (error) {
         console.error("Failed to fetch filtered products:", error);
@@ -119,3 +138,4 @@ export  function convertIntoBase64(file){
 
      })
 }
+
