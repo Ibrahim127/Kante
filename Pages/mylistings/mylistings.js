@@ -1,6 +1,6 @@
 
 import { updateProductDetails ,getConvertedImage} from "../../js/mylistingpageModules.js"
-
+import { sessionExpired } from "../../js/mainPageModules.js"
 //SECTION  AUTHENTICATE USER
 const sellerID = localStorage.getItem("sellerID")
 if (!sellerID)
@@ -175,13 +175,7 @@ productContainer.addEventListener("click", async (e) => {
         });
         if (!res.ok) {
             if (res.status === 401) {
-                alert("Sesion Expired! Please log in again.")
-                localStorage.removeItem("token")
-                localStorage.removeItem("user")
-                localStorage.removeItem("userType")
-                localStorage.removeItem("sellerID");
-
-                location.href = "../login/login.html"
+                sessionExpired()
             }
 
             throw new Error(`HTTP error! Status: ${res.status}`);

@@ -17,6 +17,7 @@ export const logout = function () {
         localStorage.removeItem("user")
         localStorage.removeItem("userType")
         localStorage.removeItem("sellerID");
+        localStorage.removeItem("userID")
 
         location.reload()
     }
@@ -37,6 +38,7 @@ export const showProductDetails = function (element) {
     document.getElementById("qvDesc").textContent = element.description
     document.getElementById("qvSeller").textContent = element.sellerName
     document.getElementById("qvAdd").disabled = element.stock === 0
+    document.getElementById("qvAdd").dataset.id = element.id
     document.getElementById("qvClose").addEventListener("click", () => productDetailsContainter.close())
 
     productDetailsContainter.showModal()
@@ -45,6 +47,7 @@ export const showProductDetails = function (element) {
 export const buildGrid = function (element, container) {
     let card = document.createElement("article")
     card.className = "card"
+    card.dataset.id = element.id
 
     let img = document.createElement("img")
     img.src = (element.image || "").replace(/^(\.\/|\/)?Assets\//i, "../../Assets/")
@@ -149,6 +152,7 @@ export  function convertIntoBase64(file){
 }
 
 export function event_interaction(header,addListdialouge,footer){
+    const cartdialog = document.getElementById("cartdialog")
     header.addEventListener("input", (event) => {
     if (event.target.id === "searchbar") {
         loadProducts();
@@ -162,11 +166,15 @@ header.addEventListener("change", (event) => {
 });
 
 header.addEventListener("click", (event) => {
-    if (event.target.id === "list_product_btn" || event.target.id === "list_product_btn") {
+    if (event.target.closest("#list_product_btn")) {
         addListdialouge.showModal();
     }
-    else if(event.target.id === "mylistings_btn")
-        location.href="../mylistings/mylistings.html"
+    else if (event.target.closest("#mylistings_btn")) {
+        location.href = "../mylistings/mylistings.html";
+    }
+    else if (event.target.closest("#cart_btn")) {
+        cartdialog.showModal();
+    }
 });
 addListdialouge.addEventListener("click", (event) => {
 
@@ -226,4 +234,13 @@ else if (token && userType == "seller") {
 }
 
     
+}
+
+export function sessionExpired() {
+    alert("Your session has expired. Please log in again.");
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("userType");
+    localStorage.removeItem("sellerID");
+    location.href = "../login/login.html";
 }

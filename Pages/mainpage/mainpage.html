@@ -139,7 +139,7 @@
                 <h1>List a product</h1>
                 <h3>Add your gear to Kante. New listings are reviewed before they appear in the shop.</h3>
             </div>
-            <button type="button" id="closebtn" aria-label="Close">&times;</button>
+            <button type="button" id="closebtn" aria-label="Close">X</button>
         </div>
 
         <form id="addListForm">
@@ -198,6 +198,56 @@
     </dialog>
 
 
+
+
+    <dialog id="cartdialog">
+    <div id="title">
+        <div id="title_txt">
+            <p>Your Account</p>
+            <h1>Your Cart</h1>
+            <p>Review your items before checkout.</p>
+        </div>
+        <button id="closeCartbtn" aria-label="Close">✕</button>
+    </div>
+
+    <div id="navigation">
+        <button id="cartTab" class="tab active">Cart (<span id="cartCount"></span>)</button>
+        <button id="historyTab" class="tab">Order history</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div id="total">
+        <div class="total-row">
+            <span>Subtotal</span>
+            <span id="subtotal"></span>
+        </div>
+        <div class="total-row grand">
+            <span>Total</span>
+            <span id="totalAmount"></span>
+        </div>
+    </div>
+
+    <button id="checkoutBtn">Continue to Payment</button>
+
+
+    <template id="cartItemTemplate">
+        <div class="cart-item">
+            <img class="item-img" src="" alt="">
+            <div class="item-info">
+                <strong class="item-title"></strong>
+                <small class="item-category"></small>
+                <div class="item-controls">
+                    <button class="qty-minus">−</button>
+                    <span class="item-qty"></span>
+                    <button class="qty-plus">+</button>
+                    <button class="item-remove">Remove</button>
+                </div>
+            </div>
+            <span class="item-price"></span>
+        </div>
+    </template>
+</dialog>
 
 
 
