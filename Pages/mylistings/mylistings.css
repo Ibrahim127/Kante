@@ -169,6 +169,13 @@ h1 {
     gap: 12px;
 }
 
+#epd_form,
+#middle {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
 #editProductDialog p,
 #editProductDialog small {
     color: var(--muted);

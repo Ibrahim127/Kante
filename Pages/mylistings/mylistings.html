@@ -60,13 +60,12 @@
                     <button id="epd_close">X</button>
                 </div>
             </div>
-            <div id="middle">
-
-                <form id="epd_form">
+            <form id="epd_form">
+                <div id="middle">
                     <label>
                         Title
                         <input type="text" id="epd_title" />
-                        `</label>
+                    </label>
 
                     <label>
                         Category
@@ -80,39 +79,34 @@
                     </label>
                     <label>
                         Price (USD)
-                        <input type="number" id="epd_price" min="0" step="0.01" required>
+                        <input type="number" id="epd_price" min="0" step="0.01">
                     </label>
                     <label>
                         Description
                         <textarea id="epd_description" rows="3"></textarea>
-
                     </label>
+                </div>
 
-            </div>
-
-            </div>
-            <div id="bottom">
-                <label for="edp_imageUpload">Product image</label>
-                <div id="edp_imgUploadContainer">
-                    <img id="epd_preview" alt="">
-                    <div class="file-info">
-                        <b id="epd_filename">No file chosen</b>
-                        <small>JPG or PNG</small>
+                <div id="bottom">
+                    <label for="epd_imageUpload">Product image</label>
+                    <div id="edp_imgUploadContainer">
+                        <img id="epd_preview" alt="">
+                        <div class="file-info">
+                            <b id="epd_filename">No file chosen</b>
+                            <small>JPG or PNG</small>
+                        </div>
+                        <input type="file" id="epd_imageUpload" name="image" accept="image/*" hidden>
+                        <button type="button" id="epd_replace">Replace file</button>
                     </div>
-                    <input type="file" id="epd_imageUpload" name="image" accept="image/*" hidden>
-                    <button type="button" id="epd_replace">Replace file</button>
                 </div>
-            </div>
 
-            <div class="edp-foot">
-                <p>Changes apply to this listing.</p>
-                <div class="edp-actions">
-                    <button type="button" id="epd_cancel">Cancel</button>
-                    <button type="submit" id="epd_saveChanges">Save Changes</button>
+                <div class="edp-foot">
+                    <p>Changes apply to this listing.</p>
+                    <div class="edp-actions">
+                        <button type="button" id="epd_cancel">Cancel</button>
+                        <button type="submit" id="epd_saveChanges">Save Changes</button>
+                    </div>
                 </div>
-            </div>
-            </div>
-
             </form>
 
 

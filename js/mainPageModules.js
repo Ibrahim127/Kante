@@ -1,3 +1,12 @@
+const searchMenu = document.getElementById("searchbar")
+const categorySelect = document.getElementById("categories");
+const container = document.getElementById("product_container")
+const sortMenu = document.getElementById("Sort")
+
+
+const loadProducts = () =>
+    fetchFilteredItems(searchMenu, sortMenu, categorySelect, container)
+
 
 export const logout = function () {
 

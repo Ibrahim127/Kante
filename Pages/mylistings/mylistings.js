@@ -1,5 +1,5 @@
 
-import { updateProductDetails } from "../../js/mylistingpageModules.js"
+import { updateProductDetails ,getConvertedImage} from "../../js/mylistingpageModules.js"
 
 //SECTION  AUTHENTICATE USER
 const sellerID = localStorage.getItem("sellerID")
@@ -202,6 +202,7 @@ productContainer.addEventListener("click", async (e) => {
 
 //SECTION   Edit product button
 
+
 const dialog = document.getElementById("editProductDialog");
 const form = document.getElementById("epd_form")
 
@@ -218,7 +219,6 @@ form.addEventListener("submit", async (e) => {
         const priceInput = document.getElementById("epd_price");
         const descriptionInput = document.getElementById("epd_description");
 
-
         const payload = {
             category: categorySelect.value,
             isApproved: false,
@@ -233,7 +233,10 @@ form.addEventListener("submit", async (e) => {
         if (descriptionInput.value.trim() !== "") {
             payload.description = descriptionInput.value.trim();
         }
-
+        const newImageBase64 = getConvertedImage();
+  if (newImageBase64) {
+    payload.image = newImageBase64;
+  }
         try {
 
 
@@ -258,6 +261,7 @@ form.addEventListener("submit", async (e) => {
                 throw new Error(`HTTP error! Status: ${res.status}`);
             }
 
+            form.reset();
             dialog.close();
             const products = await fetchProducts(sellerID);
             buildGrid(products);
