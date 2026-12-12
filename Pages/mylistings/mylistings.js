@@ -19,7 +19,6 @@ async function fetchProducts(sellerID) {
             throw new Error(`HTTP error! Status: ${response.status}`);
         }
         const products = await response.json();
-        console.log("Seller products:", products);
         return products;
     }
     catch (error) {
@@ -53,6 +52,7 @@ function buildGrid(products) {
     countBadge.textContent = `${products.length} ${products.length === 1 ? "listing" : "listings"}`;
 
     products.forEach((element) => {
+
         const card = document.createElement("article");
         card.className = "lc-card";
         card.dataset.id = element.id;
@@ -201,4 +201,74 @@ productContainer.addEventListener("click", async (e) => {
 
 
 //SECTION   Edit product button
+
+const dialog = document.getElementById("editProductDialog");
+const form = document.getElementById("epd_form")
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault()
+    const check = confirm("Changing product details will put it into pending for approval phase are you sure?")
+    if (!check)
+        return
+    else {
+        const productId = dialog.dataset.productId;
+
+        const titleInput = document.getElementById("epd_title");
+        const categorySelect = document.getElementById("epd_category");
+        const priceInput = document.getElementById("epd_price");
+        const descriptionInput = document.getElementById("epd_description");
+
+
+        const payload = {
+            category: categorySelect.value,
+            isApproved: false,
+        };
+
+        if (titleInput.value.trim() !== "") {
+            payload.title = titleInput.value.trim();
+        }
+        if (priceInput.value.trim() !== "") {
+            payload.price = Number(priceInput.value);
+        }
+        if (descriptionInput.value.trim() !== "") {
+            payload.description = descriptionInput.value.trim();
+        }
+
+        try {
+
+
+            const res = await fetch(`http://localhost:3000/products/${productId}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify(payload),
+
+            })
+            if (!res.ok) {
+                if (res.status === 401) {
+                    alert("Session Expired! Please log in again.");
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("user");
+                    localStorage.removeItem("userType");
+                    localStorage.removeItem("sellerID");
+                    location.href = "../login/login.html";
+                }
+                throw new Error(`HTTP error! Status: ${res.status}`);
+            }
+
+            dialog.close();
+            const products = await fetchProducts(sellerID);
+            buildGrid(products);
+
+
+        } catch (error) {
+            console.error("failed to update product", error)
+        }
+
+    }
+}
+)
+
 
