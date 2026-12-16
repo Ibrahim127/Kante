@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Kante Marketplace</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+
+<body>
+    <header>
+        <a href="../mainpage/mainpage.html" class="brand-link">
+            <img src="../../Assets/logo.png" alt="Kante Marketplace">
+        </a>
+        <a href="../mainpage/mainpage.html" class="back-link">&lt; Back to marketplace</a>
+    </header>
+
+    <main>
+        <div class="payment-container">
+            <div class="page-head">
+                <h1>Payment</h1>
+                <p>Review your order and confirm your payment.</p>
+            </div>
+
+            <div class="payment-grid">
+                <section class="panel card-panel">
+                    <h2>Card payment</h2>
+                    <p class="panel-sub">Use the prefilled test card to try checkout.</p>
+
+                    <form id="paymentForm" novalidate>
+                        <div class="field">
+                            <label for="cardName">Name on card</label>
+                            <input id="cardName" type="text" value="Test Shopper" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="cardNumber">Card number</label>
+                            <input id="cardNumber" type="text" value="4242 4242 4242 4242" required>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="cardExpiry">Expiry date</label>
+                                <input id="cardExpiry" type="text" value="12 / 30" required>
+                            </div>
+                            <div class="field">
+                                <label for="cardCvc">Security code</label>
+                                <input id="cardCvc" type="text" value="123" required>
+                            </div>
+                        </div>
+
+                        <div class="test-notice">
+                            <strong>Test payment</strong>
+                            <p>No real card details are needed, and you won't be charged.</p>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel summary-panel">
+                    <h2>Order summary</h2>
+                    <p id="summaryCount" class="panel-sub">0 items</p>
+
+                    <div id="summaryItems"></div>
+
+                    <template id="summaryItemTemplate">
+                        <div class="summary-item">
+                            <img class="summary-img" src="" alt="">
+                            <div class="summary-info">
+                                <strong class="summary-title"></strong>
+                                <small class="summary-category"></small>
+                                <small class="summary-qty"></small>
+                            </div>
+                            <span class="summary-price"></span>
+                        </div>
+                    </template>
+
+                    <div class="totals-box">
+                        <div class="total-row">
+                            <span>Subtotal</span>
+                            <span id="summarySubtotal">$0.00</span>
+                        </div>
+                        <div class="total-row grand">
+                            <span>Total</span>
+                            <span id="summaryTotal">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button id="payBtn" type="button" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                        <span id="payBtnText">Pay $0.00</span>
+                    </button>
+
+                    <button id="backToCartBtn" type="button">← Back to cart</button>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div id="topdiv">
+            <div id="leftdiv">
+                <img src="../../Assets/logo.png" alt="Kante Marketplace">
+                <p>The marketplace for tech and play.</p>
+            </div>
+            <div class="footer-links">
+                <a href="../mainpage/mainpage.html">Explore gear</a>
+                <a href="../mylistings/mylistings.html" id="footerListLink">List a product</a>
+            </div>
+        </div>
+        <div class="footer-copy">
+            <p>© 2026 Kante Marketplace</p>
+        </div>
+    </footer>
+
+    <script src="payment.js" type="module"></script>
+</body>
+
+</html>

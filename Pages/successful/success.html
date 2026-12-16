@@ -19,6 +19,15 @@
     </main>
 
     <script>
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("type") === "orderplaced") {
+            document.title = "Order Placed";
+            const img = document.getElementById("success_gif");
+            img.src = "../../Assets/orderplaced.svg";
+            img.alt = "Order Placed";
+            img.classList.add("order-placed");
+            document.querySelector("#successContent h2").textContent = "Order Placed";
+        }
 
         setTimeout(() => {
             window.location.replace("../mainpage/mainpage.html");

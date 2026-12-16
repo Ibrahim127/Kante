@@ -46,6 +46,10 @@ header {
     object-fit: contain;
 }
 
+#success_gif.order-placed {
+    width: min(520px, 85vw);
+}
+
 h2 {
     font-size: 56px;
     font-weight: 700;

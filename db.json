@@ -235,19 +235,155 @@
       "productId": 3,
       "qty": 2,
       "id": 5
+    }
+  ],
+  "orders": [
+    {
+      "userId": 2,
+      "customerName": "mahmoud el sa3dawy",
+      "cardName": "Test Shopper",
+      "items": [
+        {
+          "productId": 6,
+          "sellerId": 3,
+          "title": "Keychron K2 Mechanical Keyboard",
+          "category": "pc-gaming",
+          "price": 79,
+          "qty": 1,
+          "image": "/Assets/keychron.jpg"
+        }
+      ],
+      "subtotal": 79,
+      "total": 79,
+      "status": "placed",
+      "createdAt": "2026-12-14T15:26:56.127Z",
+      "id": 1
     },
     {
       "userId": 2,
-      "productId": 2,
-      "qty": 4,
+      "customerName": "mahmoud el sa3dawy",
+      "cardName": "Test Shopper",
+      "items": [
+        {
+          "productId": 2,
+          "sellerId": 3,
+          "title": "Nintendo Switch OLED",
+          "category": "consoles",
+          "price": 329,
+          "qty": 1,
+          "image": "/Assets/switcholed.jpg"
+        }
+      ],
+      "subtotal": 329,
+      "total": 329,
+      "status": "placed",
+      "createdAt": "2026-12-14T15:30:01.137Z",
+      "id": 2
+    },
+    {
+      "userId": 2,
+      "customerName": "mahmoud el sa3dawy",
+      "cardName": "Test Shopper",
+      "items": [
+        {
+          "productId": 2,
+          "sellerId": 3,
+          "title": "Nintendo Switch OLED",
+          "category": "consoles",
+          "price": 329,
+          "qty": 1,
+          "image": "/Assets/switcholed.jpg"
+        }
+      ],
+      "subtotal": 329,
+      "total": 329,
+      "status": "placed",
+      "createdAt": "2026-12-14T15:36:38.287Z",
+      "id": 3
+    },
+    {
+      "userId": 2,
+      "customerName": "mahmoud el sa3dawy",
+      "cardName": "Test Shopper",
+      "items": [
+        {
+          "productId": 4,
+          "sellerId": 3,
+          "title": "Elden Ring (PS5)",
+          "category": "games",
+          "price": 39,
+          "qty": 1,
+          "image": "/Assets/eldenring.jpg"
+        }
+      ],
+      "subtotal": 39,
+      "total": 39,
+      "status": "placed",
+      "createdAt": "2026-12-14T18:17:53.678Z",
+      "id": 4
+    },
+    {
+      "userId": 2,
+      "customerName": "mahmoud el sa3dawy",
+      "cardName": "Test Shopper",
+      "items": [
+        {
+          "productId": 4,
+          "sellerId": 3,
+          "title": "Elden Ring (PS5)",
+          "category": "games",
+          "price": 39,
+          "qty": 2,
+          "image": "/Assets/eldenring.jpg"
+        }
+      ],
+      "subtotal": 78,
+      "total": 78,
+      "status": "placed",
+      "createdAt": "2026-12-14T19:58:23.169Z",
+      "id": 5
+    },
+    {
+      "userId": 2,
+      "customerName": "mahmoud el sa3dawy",
+      "cardName": "Test Shopper",
+      "items": [
+        {
+          "productId": 2,
+          "sellerId": 3,
+          "title": "Nintendo Switch OLED",
+          "category": "consoles",
+          "price": 329,
+          "qty": 4,
+          "image": "/Assets/switcholed.jpg"
+        }
+      ],
+      "subtotal": 1316,
+      "total": 1316,
+      "status": "placed",
+      "createdAt": "2026-12-14T19:58:49.268Z",
       "id": 6
     },
     {
       "userId": 2,
-      "productId": 11,
-      "qty": 1,
+      "customerName": "mahmoud el sa3dawy",
+      "cardName": "Test Shopper",
+      "items": [
+        {
+          "productId": 2,
+          "sellerId": 3,
+          "title": "Nintendo Switch OLED",
+          "category": "consoles",
+          "price": 329,
+          "qty": 1,
+          "image": "/Assets/switcholed.jpg"
+        }
+      ],
+      "subtotal": 329,
+      "total": 329,
+      "status": "placed",
+      "createdAt": "2026-12-14T20:14:58.716Z",
       "id": 7
     }
-  ],
-  "orders": []
+  ]
 }
