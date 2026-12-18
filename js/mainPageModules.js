@@ -15,6 +15,7 @@ export const logout = function () {
     if (confirmed) {
         localStorage.removeItem("token")
         localStorage.removeItem("user")
+        localStorage.removeItem("role")
         localStorage.removeItem("userType")
         localStorage.removeItem("sellerID");
         localStorage.removeItem("userID")
@@ -140,15 +141,32 @@ export async function fetchFilteredItems(searchMenu, sortMenu, categorySelect, c
 }
 
 
-export  function convertIntoBase64(file){
-     return new Promise((resolve,reject)=>{
-            const reader = new FileReader();
-            reader.onload = () => resolve(reader.result);
-             reader.onerror = (error) => reject(error);
-             reader.readAsDataURL(file);
+export function convertIntoBase64(file, maxSize = 600, quality = 0.75) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        const objectUrl = URL.createObjectURL(file);
 
+        img.onload = () => {
+            URL.revokeObjectURL(objectUrl);
 
-     })
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+
+        img.onerror = (error) => {
+            URL.revokeObjectURL(objectUrl);
+            reject(error);
+        };
+
+        img.src = objectUrl;
+    });
 }
 
 export function event_interaction(header,addListdialouge,footer){
@@ -204,6 +222,19 @@ const listProductBtn = document.getElementById("list_product_btn");
 const welcometxt = document.getElementById("welcometxt")
 const listAnchor = document.getElementById("listanchor")
 const mylistings_btn = document.getElementById("mylistings_btn")
+const adminBtn = document.getElementById("admin_btn")
+const cartBtn = document.getElementById("cart_btn")
+const role = localStorage.getItem("role")
+const isAdmin = Boolean(token && role === "admin");
+
+if (adminBtn) {
+    adminBtn.hidden = !isAdmin;
+    adminBtn.onclick = isAdmin ? () => { location.href = "../admin/admin.html"; } : null;
+}
+
+if (cartBtn) {
+    cartBtn.style.display = isAdmin ? "none" : "";
+}
 
 if (!token) {
 
@@ -240,6 +271,7 @@ export function sessionExpired() {
     alert("Your session has expired. Please log in again.");
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    localStorage.removeItem("role");
     localStorage.removeItem("userType");
     localStorage.removeItem("sellerID");
     location.href = "../login/login.html";

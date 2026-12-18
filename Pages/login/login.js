@@ -1,7 +1,11 @@
 const form = document.getElementById("loginForm");
 
 if(localStorage.getItem("token")){
-  window.location.replace("../mainpage/mainpage.html");
+  if(localStorage.getItem("role") === "admin"){
+    window.location.replace("../admin/admin.html");
+  } else {
+    window.location.replace("../mainpage/mainpage.html");
+  }
 }
 
 
@@ -36,6 +40,7 @@ form.addEventListener("submit", async (e) => {
     localStorage.setItem("token", accessToken);
 
     localStorage.setItem("user" , user.name)
+    localStorage.setItem("role", user.role || "user");
     
     localStorage.setItem("userType" , user.userType)
     if(user.userType=="seller")
@@ -43,6 +48,10 @@ form.addEventListener("submit", async (e) => {
     else 
       localStorage.setItem("userID" , user.id)
 
+    if (user.role === "admin") {
+      window.location.href = "../admin/admin.html";
+      return;
+    }
 
     window.location.href = "../successful/success.html";
   } catch (error) {

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kante · Admin workspace</title>
+    <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-group">
+                <a href="../mainpage/mainpage.html" class="brand">
+                    <span class="brand-mark">K</span>
+                    <span class="brand-name">Kante</span>
+                </a>
+                <span class="workspace-badge">Admin workspace</span>
+            </div>
+            <a href="../mainpage/mainpage.html" class="storefront-link">View storefront &rarr;</a>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <div class="layout">
+            <aside class="sidebar" aria-label="Moderation navigation">
+                <p class="sidebar-label">MODERATION</p>
+                <nav class="sidebar-nav">
+                    <button type="button" class="nav-btn active" data-tab="products">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                            <line x1="12" y1="22.08" x2="12" y2="12" />
+                        </svg>
+                        <span>Products</span>
+                    </button>
+                    <button type="button" class="nav-btn" data-tab="users">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <span>Users</span>
+                    </button>
+                    <button type="button" class="nav-btn" data-tab="orders">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                        <span>Orders</span>
+                    </button>
+                </nav>
+            </aside>
+
+            <section class="content">
+                <p id="breadcrumb" class="breadcrumb">ADMIN WORKSPACE / PRODUCTS</p>
+                <h1 id="pageTitle" class="page-title">Product moderation</h1>
+                <p id="pageSubtitle" class="page-subtitle">Review marketplace listings and control what appears in the storefront.</p>
+
+                <div id="kpiRow" class="kpi-row"></div>
+
+                <div class="filter-bar">
+                    <div>
+                        <h2 id="filterTitle" class="filter-title">All products</h2>
+                        <p id="filterCount" class="filter-count">0 total listings</p>
+                    </div>
+                    <div class="filter-controls">
+                        <label class="search-box">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <input id="searchInput" type="search" placeholder="Search products..." />
+                        </label>
+                        <select id="statusFilter" class="status-select" aria-label="Filter by status"></select>
+                    </div>
+                </div>
+
+                <div id="cardsGrid" class="cards-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <span>Kante Admin · Marketplace moderation</span>
+        </div>
+    </footer>
+
+    <dialog id="detailDialog" class="detail-dialog">
+        <div class="dialog-header">
+            <div>
+                <p id="dialogEyebrow" class="dialog-eyebrow"></p>
+                <h3 id="dialogTitle" class="dialog-title"></h3>
+            </div>
+            <button type="button" id="dialogClose" class="dialog-close" aria-label="Close">&times;</button>
+        </div>
+        <div id="dialogBody" class="dialog-body"></div>
+        <div id="dialogActions" class="dialog-actions"></div>
+    </dialog>
+
+    <script type="module" src="admin.js"></script>
+</body>
+
+</html>

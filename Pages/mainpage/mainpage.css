@@ -108,6 +108,17 @@ header p {
     background-color: var(--orange-dark);
 }
 
+#admin_btn {
+    background-color: #e8edfb;
+    border-color: #c7d4f6;
+    color: #1e3a8a;
+    font-weight: 600;
+}
+
+#admin_btn:hover {
+    background-color: #dbe4fa;
+}
+
 .primary {
     background: var(--orange);
     border-color: var(--orange);
