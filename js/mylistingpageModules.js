@@ -1,4 +1,4 @@
-import { convertIntoBase64 } from "./mainPageModules.js";
+import { processImageUpload, resolveImagePath } from "./shared.js";
 
 let storedImg = "";
 
@@ -18,10 +18,7 @@ export function updateProductDetails(element) {
     document.getElementById("epd_description").placeholder = element.description ?? "";
     document.getElementById("epd_category").value = element.category;
 
-    previewImg.src = (element.image || "").replace(
-        /^(\.\/|\/)?Assets\//i,
-        "../../Assets/"
-    );
+    previewImg.src = resolveImagePath(element.image);
     filenameLabel.textContent = element.image ? "" : "No file chosen";
 
     editProductDialog.showModal();
@@ -36,20 +33,7 @@ export function updateProductDetails(element) {
     fileInput.onchange = async () => {
         const file = fileInput.files?.[0];
         if (!file) return;
-
-        if (!/^image\/(png|jpe?g)$/i.test(file.type)) {
-            alert("Please select a PNG or JPG image.");
-            fileInput.value = "";
-            storedImg = "";
-            return;
-        }
-
-        const previewUrl = URL.createObjectURL(file);
-        previewImg.src = previewUrl;
-        previewImg.onload = () => URL.revokeObjectURL(previewUrl);
-        filenameLabel.textContent = file.name;
-
-        storedImg = await convertIntoBase64(file);
+        storedImg = await processImageUpload(file, previewImg, filenameLabel, fileInput);
     };
 }
 

@@ -1,5 +1,7 @@
 
 
+import { apiRequest } from "../../js/shared.js";
+
 if(localStorage.getItem("token")){
   window.location.replace("../mainpage/mainpage.html");
 }
@@ -27,27 +29,21 @@ form.addEventListener("submit", async (e) => {
       isActive: true,
     };
 
-    const response = await fetch("http://localhost:3000/register", {
+    const data = await apiRequest("/register", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(payload)
     });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      alert(data);
-      return;
-    }
 
     console.log("Registered successfully:", data);
 
     form.reset();
 
-      window.location.href = "../login/login.html";
+    window.location.href = "../login/login.html";
   } catch (error) {
+    if (error.data) {
+      alert(error.data);
+      return;
+    }
     console.error("Error connecting to json-server:", error);
   }
 });

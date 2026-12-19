@@ -1,34 +1,19 @@
 
-import { updateProductDetails ,getConvertedImage} from "../../js/mylistingpageModules.js"
-import { sessionExpired } from "../../js/mainPageModules.js"
+import { updateProductDetails, getConvertedImage } from "../../js/mylistingpageModules.js";
+import { apiRequest, formatMoney, resolveImagePath } from "../../js/shared.js";
 //SECTION  AUTHENTICATE USER
-const sellerID = localStorage.getItem("sellerID")
+const sellerID = localStorage.getItem("sellerID");
 if (!sellerID)
-    location.href = "../mainpage/mainpage.html"
-const token = localStorage.getItem("token")
+    location.href = "../mainpage/mainpage.html";
 
 //SECTION  fetchProducts based on the sellerID
-
-
 async function fetchProducts(sellerID) {
     try {
-        const response = await fetch(`http://localhost:3000/products?sellerId=${sellerID}`)
-
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        const products = await response.json();
-        return products;
-    }
-    catch (error) {
+        return await apiRequest(`/products?sellerId=${sellerID}`);
+    } catch (error) {
         console.error("Failed to fetch seller products:", error);
     }
-
-
 }
-
-fetchProducts(sellerID)
 
 
 
@@ -59,7 +44,7 @@ function buildGrid(products) {
 
         const img = document.createElement("img");
         img.className = "lc-img";
-        img.src = (element.image || "").replace(/^(\.\/|\/)?Assets\//i, "../../Assets/");
+        img.src = resolveImagePath(element.image);
         img.alt = element.title;
 
         const info = document.createElement("div");
@@ -78,7 +63,7 @@ function buildGrid(products) {
 
         const price = document.createElement("b");
         price.className = "lc-price";
-        price.textContent = `$${Number(element.price).toFixed(2)}`;
+        price.textContent = formatMoney(element.price);
 
         const stock = document.createElement("span");
         stock.className = "lc-stock";
@@ -165,27 +150,15 @@ productContainer.addEventListener("click", async (e) => {
     }
 
     try {
-        const res = await fetch(`http://localhost:3000/products/${card.dataset.id}`, {
+        const updated = await apiRequest(`/products/${card.dataset.id}`, {
             method: "PATCH",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`
-            },
+            requireAuth: true,
             body: JSON.stringify({ stock: newStock })
         });
-        if (!res.ok) {
-            if (res.status === 401) {
-                sessionExpired()
-            }
-
-            throw new Error(`HTTP error! Status: ${res.status}`);
-
-        }
-
+        if (!updated) return;
 
         stockLabel.textContent = `${newStock} in stock`;
     } catch (error) {
-
         console.error(error);
     }
 
@@ -232,37 +205,19 @@ form.addEventListener("submit", async (e) => {
     payload.image = newImageBase64;
   }
         try {
-
-
-            const res = await fetch(`http://localhost:3000/products/${productId}`, {
+            const updated = await apiRequest(`/products/${productId}`, {
                 method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`,
-                },
-                body: JSON.stringify(payload),
-
-            })
-            if (!res.ok) {
-                if (res.status === 401) {
-                    alert("Session Expired! Please log in again.");
-                    localStorage.removeItem("token");
-                    localStorage.removeItem("user");
-                    localStorage.removeItem("userType");
-                    localStorage.removeItem("sellerID");
-                    location.href = "../login/login.html";
-                }
-                throw new Error(`HTTP error! Status: ${res.status}`);
-            }
+                requireAuth: true,
+                body: JSON.stringify(payload)
+            });
+            if (!updated) return;
 
             form.reset();
             dialog.close();
             const products = await fetchProducts(sellerID);
             buildGrid(products);
-
-
         } catch (error) {
-            console.error("failed to update product", error)
+            console.error("failed to update product", error);
         }
 
     }

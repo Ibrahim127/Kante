@@ -56,7 +56,7 @@
       "price": 449,
       "stock": 6,
       "isApproved": true,
-      "image": "/Assets/ps5.jpg",
+      "image": "/Assets/products/ps5.jpg",
       "sellerName": "Northline Games"
     },
     {
@@ -68,7 +68,7 @@
       "price": 329,
       "stock": 4,
       "isApproved": true,
-      "image": "/Assets/switcholed.jpg",
+      "image": "/Assets/products/switcholed.jpg",
       "sellerName": "Northline Games"
     },
     {
@@ -80,7 +80,7 @@
       "price": 54,
       "stock": 15,
       "isApproved": true,
-      "image": "/Assets/zelda.jpg",
+      "image": "/Assets/products/zelda.jpg",
       "sellerName": "Northline Games"
     },
     {
@@ -92,7 +92,7 @@
       "price": 39,
       "stock": 9,
       "isApproved": true,
-      "image": "/Assets/eldenring.jpg",
+      "image": "/Assets/products/eldenring.jpg",
       "sellerName": "Northline Games"
     },
     {
@@ -104,7 +104,7 @@
       "price": 59,
       "stock": 14,
       "isApproved": true,
-      "image": "/Assets/xboxcontroller.jpg",
+      "image": "/Assets/products/xboxcontroller.jpg",
       "sellerName": "Northline Games"
     },
     {
@@ -116,7 +116,7 @@
       "price": 79,
       "stock": 9,
       "isApproved": true,
-      "image": "/Assets/keychron.jpg",
+      "image": "/Assets/products/keychron.jpg",
       "sellerName": "Northline Games"
     },
     {
@@ -128,7 +128,7 @@
       "price": 249,
       "stock": 3,
       "isApproved": true,
-      "image": "/Assets/sonyheadphones.jpg",
+      "image": "/Assets/products/sonyheadphones.jpg",
       "sellerName": "Northline Games"
     },
     {
@@ -140,7 +140,7 @@
       "price": 49,
       "stock": 20,
       "isApproved": true,
-      "image": "/Assets/g502.jpg",
+      "image": "/Assets/products/g502.jpg",
       "sellerName": "Northline Games",
       "isRejected": false,
       "rejectionReason": ""
@@ -154,7 +154,7 @@
       "price": 169,
       "stock": 0,
       "isApproved": true,
-      "image": "/Assets/dualsense.jpg",
+      "image": "/Assets/products/dualsense.jpg",
       "sellerName": "Northline Games",
       "isRejected": false,
       "rejectionReason": ""
@@ -168,7 +168,7 @@
       "price": 24,
       "stock": 30,
       "isApproved": false,
-      "image": "/Assets/dualchargingdock.jpg",
+      "image": "/Assets/products/dualchargingdock.jpg",
       "sellerName": "Northline Games",
       "isRejected": true,
       "rejectionReason": "Listing did not meet marketplace guidelines."
@@ -256,7 +256,7 @@
     {
       "userId": 1,
       "productId": 3,
-      "qty": 2,
+      "qty": 5,
       "id": 5
     }
   ],
@@ -273,7 +273,7 @@
           "category": "pc-gaming",
           "price": 79,
           "qty": 1,
-          "image": "/Assets/keychron.jpg"
+          "image": "/Assets/products/keychron.jpg"
         }
       ],
       "subtotal": 79,
@@ -294,7 +294,7 @@
           "category": "consoles",
           "price": 329,
           "qty": 1,
-          "image": "/Assets/switcholed.jpg"
+          "image": "/Assets/products/switcholed.jpg"
         }
       ],
       "subtotal": 329,
@@ -315,7 +315,7 @@
           "category": "consoles",
           "price": 329,
           "qty": 1,
-          "image": "/Assets/switcholed.jpg"
+          "image": "/Assets/products/switcholed.jpg"
         }
       ],
       "subtotal": 329,
@@ -336,7 +336,7 @@
           "category": "games",
           "price": 39,
           "qty": 1,
-          "image": "/Assets/eldenring.jpg"
+          "image": "/Assets/products/eldenring.jpg"
         }
       ],
       "subtotal": 39,
@@ -357,7 +357,7 @@
           "category": "games",
           "price": 39,
           "qty": 2,
-          "image": "/Assets/eldenring.jpg"
+          "image": "/Assets/products/eldenring.jpg"
         }
       ],
       "subtotal": 78,
@@ -378,7 +378,7 @@
           "category": "consoles",
           "price": 329,
           "qty": 4,
-          "image": "/Assets/switcholed.jpg"
+          "image": "/Assets/products/switcholed.jpg"
         }
       ],
       "subtotal": 1316,
@@ -399,7 +399,7 @@
           "category": "consoles",
           "price": 329,
           "qty": 1,
-          "image": "/Assets/switcholed.jpg"
+          "image": "/Assets/products/switcholed.jpg"
         }
       ],
       "subtotal": 329,

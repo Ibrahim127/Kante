@@ -9,11 +9,11 @@
 <body>
     <main>
         <header>
-            <img src="../../Assets/logo.png" id="logo" alt="Logo">
+            <img src="../../Assets/branding/logo.png" id="logo" alt="Logo">
         </header>
 
         <section id="successContent">
-            <img src="../../Assets/Success.svg" id="success_gif" alt="Success">
+            <img src="../../Assets/illustrations/Success.svg" id="success_gif" alt="Success">
             <h2>Successful</h2>
         </section>
     </main>
@@ -23,7 +23,7 @@
         if (params.get("type") === "orderplaced") {
             document.title = "Order Placed";
             const img = document.getElementById("success_gif");
-            img.src = "../../Assets/orderplaced.svg";
+            img.src = "../../Assets/illustrations/orderplaced.svg";
             img.alt = "Order Placed";
             img.classList.add("order-placed");
             document.querySelector("#successContent h2").textContent = "Order Placed";

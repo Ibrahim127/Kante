@@ -1,4 +1,7 @@
-const API = "http://localhost:3000";
+import { apiRequest as sharedApiRequest, formatMoney } from "../../js/shared.js";
+
+const apiRequest = (path, options = {}) =>
+    sharedApiRequest(path, { ...options, requireAuth: true });
 
 const state = {
     activeTab: "products",
@@ -78,10 +81,6 @@ function el(tag, className, text) {
     return node;
 }
 
-function formatMoney(value) {
-    return `$${Number(value || 0).toFixed(2)}`;
-}
-
 function formatDate(iso) {
     if (!iso) return "—";
     const date = new Date(iso);
@@ -115,36 +114,6 @@ function getOrderStatus(order) {
     const raw = String(order.status || "placed").toLowerCase();
     if (raw === "pending") return "placed";
     return raw;
-}
-
-async function apiRequest(path, options = {}) {
-    const token = localStorage.getItem("token");
-    if (!token) {
-        alert("Please log in as an admin first.");
-        location.href = "../login/login.html";
-        return null;
-    }
-
-    const res = await fetch(`${API}${path}`, {
-        ...options,
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`,
-            ...(options.headers || {})
-        }
-    });
-
-    if (res.status === 401) {
-        alert("Session expired. Please log in again.");
-        location.href = "../login/login.html";
-        return null;
-    }
-
-    if (!res.ok) {
-        throw new Error(`Request failed (${res.status})`);
-    }
-
-    return res.json();
 }
 
 // Data loading

@@ -1,6 +1,4 @@
-import { sessionExpired } from "../../js/mainPageModules.js";
-
-const API = "http://localhost:3000";
+import { apiRequest, formatMoney, getUserId, resolveImagePath, sessionExpired } from "../../js/shared.js";
 
 const summaryItemsBox = document.getElementById("summaryItems");
 const summaryTemplate = document.getElementById("summaryItemTemplate");
@@ -15,16 +13,6 @@ const footerListLink = document.getElementById("footerListLink");
 
 let cartItems = [];
 let orderSubtotal = 0;
-
-function getUserId() {
-    return localStorage.getItem("userType") === "seller"
-        ? Number(localStorage.getItem("sellerID"))
-        : Number(localStorage.getItem("userID"));
-}
-
-function money(number) {
-    return "$" + Number(number).toFixed(2);
-}
 
 function initFooterLink() {
     if (localStorage.getItem("userType") !== "seller" && footerListLink) {
@@ -43,20 +31,11 @@ async function loadOrderSummary() {
     }
 
     try {
-        const res = await fetch(`${API}/carts?userId=${userId}&_expand=product`, {
-            headers: { "Authorization": `Bearer ${token}` }
+        const items = await apiRequest(`/carts?userId=${userId}&_expand=product`, {
+            requireAuth: true
         });
+        if (!items) return;
 
-        if (res.status === 401) {
-            sessionExpired();
-            return;
-        }
-        if (!res.ok) {
-            summaryItemsBox.innerHTML = '<p class="summary-empty">Could not load your order summary.</p>';
-            return;
-        }
-
-        const items = await res.json();
         cartItems = items.filter((item) => item.product);
 
         summaryItemsBox.innerHTML = "";
@@ -69,13 +48,13 @@ async function loadOrderSummary() {
 
             const row = summaryTemplate.content.cloneNode(true);
             const img = row.querySelector(".summary-img");
-            img.src = (product.image || "").replace(/^(\.\/|\/)?Assets\//i, "../../Assets/");
+            img.src = resolveImagePath(product.image);
             img.alt = product.title;
 
             row.querySelector(".summary-title").textContent = product.title;
             row.querySelector(".summary-category").textContent = product.category;
             row.querySelector(".summary-qty").textContent = `Quantity: ${item.qty}`;
-            row.querySelector(".summary-price").textContent = money(lineTotal);
+            row.querySelector(".summary-price").textContent = formatMoney(lineTotal);
 
             summaryItemsBox.appendChild(row);
         }
@@ -87,7 +66,7 @@ async function loadOrderSummary() {
             summaryItemsBox.innerHTML = '<p class="summary-empty">Your cart is empty.</p>';
         }
 
-        const formattedTotal = money(orderSubtotal);
+        const formattedTotal = formatMoney(orderSubtotal);
         summarySubtotalEl.textContent = formattedTotal;
         summaryTotalEl.textContent = formattedTotal;
         payBtnText.textContent = `Pay ${formattedTotal}`;
@@ -143,30 +122,17 @@ async function placeOrder() {
         createdAt: new Date().toISOString()
     };
 
-    const headers = {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`
-    };
-
     payBtn.disabled = true;
     backToCartBtn.disabled = true;
     payBtnText.textContent = "Processing...";
 
     try {
-        const orderRes = await fetch(`${API}/orders`, {
+        const order = await apiRequest("/orders", {
             method: "POST",
-            headers,
+            requireAuth: true,
             body: JSON.stringify(orderPayload)
         });
-
-        if (orderRes.status === 401) {
-            sessionExpired();
-            return;
-        }
-        if (!orderRes.ok) {
-            alert("Could not place your order. Please try again.");
-            return;
-        }
+        if (!order) return;
 
         // Reduce stock for purchased products and clear purchased items from the user's cart
         const qtyByProduct = new Map();
@@ -179,16 +145,16 @@ async function placeOrder() {
 
         await Promise.all([
             ...Array.from(qtyByProduct.entries()).map(([productId, { stock, qty }]) =>
-                fetch(`${API}/products/${productId}`, {
+                apiRequest(`/products/${productId}`, {
                     method: "PATCH",
-                    headers,
+                    requireAuth: true,
                     body: JSON.stringify({ stock: Math.max(0, stock - qty) })
                 })
             ),
             ...cartItems.map((item) =>
-                fetch(`${API}/carts/${item.id}`, {
+                apiRequest(`/carts/${item.id}`, {
                     method: "DELETE",
-                    headers: { "Authorization": `Bearer ${token}` }
+                    requireAuth: true
                 })
             )
         ]);
@@ -200,7 +166,7 @@ async function placeOrder() {
     } finally {
         payBtn.disabled = cartItems.length === 0;
         backToCartBtn.disabled = false;
-        payBtnText.textContent = `Pay ${money(orderSubtotal)}`;
+        payBtnText.textContent = `Pay ${formatMoney(orderSubtotal)}`;
     }
 }
 
